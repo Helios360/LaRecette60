@@ -5,7 +5,7 @@
 			src: '/images/clouds/3.png',
 			width: 500,
 			height: 300,
-			top: 0,
+			top: 12,
 			zIndex: 1,
 			direction: 'right',
 			speed: 22,
@@ -62,7 +62,7 @@
 			src: '/images/clouds/4.webp',
 			width: 350,
 			height: 200,
-			top: 4,
+			top: 10,
 			zIndex: 0,
 			direction: 'left',
 			speed: 16,
@@ -74,7 +74,7 @@
 			src: '/images/clouds/5.webp',
 			width: 280,
 			height: 160,
-			top: 2,
+			top: 6,
 			zIndex: 0,
 			direction: 'right',
 			speed: 14,
@@ -356,7 +356,7 @@
 		opacity: 70%;
 		position: relative;
 		transition: opacity 0.3s;
-		scale: 1.3;
+		scale: 1.8;
 		filter: blur(0.8px);
 		-webkit-mask-image: radial-gradient(ellipse at center, black 55%, transparent 100%);
 		mask-image: radial-gradient(ellipse at center, black 55%, transparent 100%);
@@ -530,10 +530,10 @@
 		@keyframes breathe {
 			0%,
 			100% {
-				scale: 1;
+				scale: 1.1;
 			}
 			50% {
-				scale: 1.04;
+				scale: 1.2;
 			}
 		}
 	}
