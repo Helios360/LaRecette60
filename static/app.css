@@ -1,0 +1,126 @@
+/* ── Fonts ─────────────────────────────────────────────── */
+@font-face {
+    font-family: 'Nickainley';
+    src: url('/fonts/Nickainley-400.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Moderustic';
+    src: url('/fonts/Moderustic/Moderustic-VariableFont_wght.ttf') format('truetype-variations');
+    font-weight: 300 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline;
+}
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section { display: block; }
+body { line-height: 1; }
+ol, ul { list-style: none; }
+blockquote, q { quotes: none; }
+blockquote:before, blockquote:after,
+q:before, q:after { content: ''; content: none; }
+table { border-collapse: collapse; border-spacing: 0; }
+
+/* Link reset — all anchors inherit color, no underline */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Remove spinner on number inputs */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+
+/* ── Design tokens ────────────────────────────────────── */
+:root {
+    --bg: #FFF9F2;        /* Ivoire - page background */
+    --surface: #E8D6C1;   /* Biscuit - cards / sections */
+    --primary: #F59B87;   /* Rose corail - buttons */
+    --secondary: #C1CFB4; /* Vert amande - soft accent */
+    --text: #BA8764;      /* Noisette - headings / text */
+
+    --bigger-radius: 14px;
+    --smaller-radius: 8px;
+    --line: 2px;
+    --shadow-hard: 6px 6px 0 0 var(--primary);
+    --shadow-hard-sm: 3px 3px 0 0 var(--primary);
+    --pink-overlay: color-mix(in srgb, var(--primary) 40%, transparent);
+}
+
+html {
+    background-color: var(--bg);
+    background-image: linear-gradient(
+            var(--pink-overlay),
+            var(--pink-overlay)
+        ),
+        url('/images/cloud-background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+body {
+    font-family: "Moderustic", sans-serif;
+    color: var(--text);
+    scrollbar-gutter: stable;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Nickainley", cursive;
+}
+p{
+    font-size: 1.8em;
+}
+h1{
+    font-size: 11em;
+    line-break: loose;
+}
+h2{
+    font-size: 6em;
+    line-break: loose;
+}
+h3{
+    font-size: 3em;
+}
+section{
+    padding: 9em 1em;
+}
