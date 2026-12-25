@@ -70,11 +70,11 @@
 
 <header>
 	<div class="title">
-		<img src="/larecette.webp" alt="La Recette" class="logo" />
 		<div>
 			<h1>LaRecette</h1>
 			<p>Bienvenue dans un monde de douceur<br /> et de gourmandises</p>
 		</div>
+		<img src="/larecette.webp" alt="La Recette" class="logo" />
 	</div>
 	<nav>
 		<a href="/menu">
@@ -188,6 +188,7 @@
 		flex-direction: row;
 		justify-content: space-between;
 		padding: 2em 3em;
+		overflow: hidden;
 	}
 	.title {
 		display: flex;
@@ -196,7 +197,7 @@
 		gap: 1.5em;
 	}
 	.logo {
-		width: 80px;
+		width: 120px;
 		height: auto;
 		border-radius: 50%;
 	}

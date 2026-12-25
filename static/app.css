@@ -96,12 +96,14 @@ html {
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+    overflow: clip;
 }
 
 body {
     font-family: "Moderustic", sans-serif;
     color: var(--text);
     scrollbar-gutter: stable;
+    overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
