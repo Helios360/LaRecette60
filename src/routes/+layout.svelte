@@ -1,5 +1,4 @@
 <script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
 	import type { LayoutProps } from './$types';
 	import { page } from '$app/state';
 	import CloudCurtain from '#lib/components/cloud-curtain.svelte';
@@ -24,8 +23,8 @@
 	/>
 
 	<link href="/app.css" rel="stylesheet" />
-	<link rel="icon" type="image/svg+xml" href={favicon} />
-	<link rel="shortcut icon" href={favicon} />
+	<link rel="icon" type="image/webp" href="/larecette.webp" />
+	<link rel="shortcut icon" href="/larecette.webp" />
 	<meta property="og:type" content="website" />
 	<meta property="og:locale" content="fr_FR" />
 	<meta property="og:site_name" content="La Recette" />
