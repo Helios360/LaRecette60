@@ -4,7 +4,10 @@
 
 <svelte:head>
 	<title>Conditions Générales de Vente | La Recette</title>
-	<meta name="description" content="Conditions générales de vente de La Recette, pâtisserie artisanale dans l'Oise.">
+	<meta
+		name="description"
+		content="Conditions générales de vente de La Recette, pâtisserie artisanale dans l'Oise."
+	/>
 </svelte:head>
 
 <main>
@@ -27,22 +30,22 @@
 
 		<h2>3. Commande</h2>
 		<p>
-			La commande est validée après acceptation du paiement. Un email de confirmation est envoyé
-			au client. La Recette se réserve le droit d'annuler toute commande en cas de litige ou
+			La commande est validée après acceptation du paiement. Un email de confirmation est envoyé au
+			client. La Recette se réserve le droit d'annuler toute commande en cas de litige ou
 			d'impossibilité de réaliser la prestation.
 		</p>
 
 		<h2>4. Paiement</h2>
 		<p>
-			Le paiement s'effectue au moment de la commande. Les moyens de paiement acceptés sont
-			ceux indiqués lors du processus de commande. Les transactions sont sécurisées.
+			Le paiement s'effectue au moment de la commande. Les moyens de paiement acceptés sont ceux
+			indiqués lors du processus de commande. Les transactions sont sécurisées.
 		</p>
 
 		<h2>5. Livraison et retrait</h2>
 		<p>
-			Les modalités de livraison ou de retrait des produits sont précisées lors de la commande.
-			La Recette s'engage à respecter les délais annoncés, mais ne saurait être tenue responsable
-			des retards indépendants de sa volonté.
+			Les modalités de livraison ou de retrait des produits sont précisées lors de la commande. La
+			Recette s'engage à respecter les délais annoncés, mais ne saurait être tenue responsable des
+			retards indépendants de sa volonté.
 		</p>
 
 		<h2>6. Droit de rétractation</h2>
@@ -55,8 +58,8 @@
 		<h2>7. Réclamations</h2>
 		<p>
 			Toute réclamation concernant une commande doit être adressée par email dans les 24 heures
-			suivant la réception ou le retrait des produits. La Recette s'engage à traiter les réclamations
-			dans les meilleurs délais.
+			suivant la réception ou le retrait des produits. La Recette s'engage à traiter les
+			réclamations dans les meilleurs délais.
 		</p>
 
 		<h2>8. Données personnelles</h2>
@@ -94,4 +97,4 @@
 		line-height: 1.6;
 		margin-bottom: 1em;
 	}
-	</style>
+</style>
