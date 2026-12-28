@@ -169,7 +169,7 @@
 <main>
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="hero" onmousemove={handleMouseMove}>
-		{#each clouds as cloud}
+		{#each clouds as cloud (cloud.id)}
 			<div
 				class="rail"
 				style="
@@ -521,10 +521,10 @@
 		@keyframes float {
 			0%,
 			100% {
-				translate: 0 -6px;
+				translate: 0 -15px;
 			}
 			50% {
-				translate: 0 6px;
+				translate: 0 15px;
 			}
 		}
 		@keyframes breathe {
