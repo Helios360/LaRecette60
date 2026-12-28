@@ -1,7 +1,3 @@
-<script lang="ts">
-	let { data }: { data: Record<string, never> } = $props();
-</script>
-
 <svelte:head>
 	<title>Mentions Légales | La Recette</title>
 	<meta
