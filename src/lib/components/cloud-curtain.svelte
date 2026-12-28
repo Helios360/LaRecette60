@@ -124,7 +124,8 @@
 		inset: 0;
 		z-index: 9999;
 		pointer-events: none;
-		background-image: url('/images/cloud-background.png');
+		background-image:
+			linear-gradient(var(--pink-overlay), var(--pink-overlay)), url('/images/cloud-background.png');
 		background-size: cover;
 		background-position: center;
 		opacity: 1;

@@ -72,11 +72,8 @@
 
 <header>
 	<div class="title">
-		<div>
-			<h1>LaRecette</h1>
-			<p>Bienvenue dans un monde de douceur<br /> et de gourmandises</p>
-		</div>
 		<img src="/larecette.webp" alt="La Recette" class="logo" />
+		<h1>LaRecette</h1>
 	</div>
 	<nav>
 		<a href={resolve('/menu')}>
@@ -116,6 +113,8 @@
 </header>
 
 {@render children()}
+
+<div class="content-fade"></div>
 
 <CloudCurtain />
 
@@ -212,8 +211,12 @@
 		gap: 0.5rem;
 	}
 	nav > a > svg {
-		fill: var(--text);
-		width: 80px;
+		fill: currentColor;
+		width: 45px;
+	}
+	.content-fade {
+		height: 10vh;
+		background: linear-gradient(to bottom, var(--bg), transparent);
 	}
 	footer {
 		display: flex;
@@ -242,7 +245,6 @@
 	}
 	.footer-logo p {
 		font-size: 1em;
-		color: var(--text);
 		opacity: 0.8;
 	}
 	.footer-socials {
@@ -266,7 +268,7 @@
 		gap: 0.5em;
 		font-size: 1em;
 		padding: 0.5em 1em;
-		border: 2px solid var(--text);
+		border: 2px solid #ffffff;
 		transition: all 0.2s ease;
 	}
 	.social-links a:hover {

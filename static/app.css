@@ -103,25 +103,100 @@ body {
     color: var(--text);
     scrollbar-gutter: stable;
     overflow-x: clip;
+    max-width: 100%;
+}
+
+@media (min-width: 2000px) {
+    body {
+        max-width: 1800px;
+        margin: 0 auto;
+    }
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: "Nickainley", cursive;
 }
-p{
+
+p {
+    font-size: 1.2em;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: 3.5em;
+    line-break: loose;
+}
+
+h2 {
+    font-size: 2.5em;
+    line-break: loose;
+}
+
+h3 {
+    font-size: 1.5em;
+}
+
+/* ── Header & Footer text on coral background ──────────── */
+header,
+footer {
+    color: #ffffff;
+}
+
+/* ── CTA Buttons ──────────────────────────────────────── */
+.cta-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 2em;
+    padding: 1.5em 1em;
+    flex-wrap: wrap;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1em 2.5em;
+    font-family: "Nickainley", cursive;
     font-size: 1.8em;
+    border: 2px solid var(--text);
+    background-color: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
 }
-h1{
-    font-size: 11em;
-    line-break: loose;
+
+.cta:hover {
+    translate: 0 -2px;
+    box-shadow: 4px 4px 0 0 var(--primary);
 }
-h2{
-    font-size: 6em;
-    line-break: loose;
+
+.cta-light {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg);
 }
-h3{
-    font-size: 3em;
+
+.cta-light:hover {
+    background-color: transparent;
+    color: var(--text);
+    border-color: var(--text);
 }
-section{
-    padding: 9em 1em;
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 900px) {
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 2em; }
+    h3 { font-size: 1.3em; }
+    p { font-size: 1.1em; }
+    .cta { font-size: 1.4em; padding: 0.8em 1.8em; }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 2em; }
+    h2 { font-size: 1.6em; }
+    h3 { font-size: 1.1em; }
+    p { font-size: 1em; }
+    .cta { font-size: 1.2em; padding: 0.7em 1.5em; }
 }
