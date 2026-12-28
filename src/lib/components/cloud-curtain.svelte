@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onNavigate } from '$app/navigation';
-	import { tick } from 'svelte';
+	import { onMount, tick } from 'svelte';
 
 	interface CurtainCloud {
 		id: number;
@@ -26,8 +26,8 @@
 
 	let showCurtain = $state(true);
 	let curtainOpen = $state(false);
-	let curtainClouds = $state<CurtainCloud[]>([]);
 	let navigating = $state(false);
+	let initial = $state(true);
 
 	function generateClouds(): CurtainCloud[] {
 		const clouds: CurtainCloud[] = [];
@@ -38,7 +38,6 @@
 		let id = 0;
 		for (let r = 0; r < rows; r++) {
 			for (let c = 0; c < cols; c++) {
-				// Always fill edges (top, bottom, left, right); 90% fill for inner cells
 				if (r > 0 && r < rows - 1 && c > 0 && c < cols - 1 && Math.random() > 0.9) continue;
 				clouds.push({
 					id: id++,
@@ -56,56 +55,53 @@
 		return clouds;
 	}
 
-	// On first load: generate clouds and open the curtain
-	$effect(() => {
+	let curtainClouds = $state<CurtainCloud[]>([]);
+
+	// Initial load: generate clouds, animate open after a delay
+	onMount(() => {
 		curtainClouds = generateClouds();
-		const timer = setTimeout(() => {
-			curtainOpen = true;
-		}, 500);
-		const hideTimer = setTimeout(() => {
-			if (!navigating) {
-				showCurtain = false;
-				curtainOpen = false;
-			}
-		}, 1200);
-		return () => {
-			clearTimeout(timer);
-			clearTimeout(hideTimer);
-		};
 	});
 
-	onNavigate((navigation) => {
-		return new Promise(async (resolve) => {
-			navigating = true;
-			curtainClouds = generateClouds();
-			showCurtain = true;
-			curtainOpen = false;
-			await tick();
+	onNavigate(async (navigation) => {
+		initial = false;
+		navigating = true;
+		curtainClouds = generateClouds();
+		showCurtain = true;
+		curtainOpen = false;
+		await tick();
 
-			await navigation.complete;
+		await navigation.complete;
 
-			requestAnimationFrame(() => {
-				curtainOpen = true;
-			});
-
-			await new Promise((r) => setTimeout(r, 1500));
-			showCurtain = false;
-			curtainOpen = false;
-			navigating = false;
-			resolve();
+		requestAnimationFrame(() => {
+			curtainOpen = true;
 		});
+
+		await new Promise((r) => setTimeout(r, 1500));
+		showCurtain = false;
+		curtainOpen = false;
+		navigating = false;
 	});
 </script>
 
 {#if showCurtain}
-	<div class={{ 'curtain-overlay': true, open: curtainOpen }}>
+	<div
+		class={{ 'curtain-overlay': true, open: curtainOpen, initial }}
+		onanimationend={() => {
+			initial = false;
+			if (!navigating) {
+				showCurtain = false;
+				curtainOpen = false;
+			}
+		}}
+	>
 		{#each curtainClouds as cloud (cloud.id)}
 			<div
 				class={{
 					'curtain-cloud': true,
 					left: cloud.side === 'left',
 					right: cloud.side === 'right',
-					open: curtainOpen
+					open: curtainOpen,
+					initial
 				}}
 				style="
 					left: {cloud.x}%;
@@ -131,10 +127,23 @@
 		background-image: url('/images/cloud-background.png');
 		background-size: cover;
 		background-position: center;
+		opacity: 1;
 		transition: opacity 1.2s ease-out;
 	}
 	.curtain-overlay.open {
 		opacity: 0;
+	}
+	.curtain-overlay.initial {
+		animation: curtain-fade 1.2s ease-out 0.5s forwards;
+	}
+
+	@keyframes curtain-fade {
+		0% {
+			opacity: 1;
+		}
+		100% {
+			opacity: 0;
+		}
 	}
 
 	.curtain-cloud {
@@ -158,5 +167,29 @@
 	}
 	.curtain-cloud.right.open {
 		translate: 120vw 0;
+	}
+
+	.curtain-cloud.left.initial {
+		animation: cloud-scatter-left 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+	}
+	.curtain-cloud.right.initial {
+		animation: cloud-scatter-right 1.2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+	}
+
+	@keyframes cloud-scatter-left {
+		0% {
+			translate: 0 0;
+		}
+		100% {
+			translate: -120vw 0;
+		}
+	}
+	@keyframes cloud-scatter-right {
+		0% {
+			translate: 0 0;
+		}
+		100% {
+			translate: 120vw 0;
+		}
 	}
 </style>
