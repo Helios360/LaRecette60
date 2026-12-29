@@ -44,7 +44,7 @@
 <div class="page-content">
     <aside>
         <div class="search">
-            <h3 for="search">Recherche :</h3>
+            <label for="search">Recherche :</label>
             <input
                 id="search"
                 type="search"
@@ -61,10 +61,10 @@
         <div class="cart">
             <span><p>Panier :</p><hr></span>
             <div>
-                {#if !data.cart?.items?.length}
+                {#if !(data as any).cart?.items?.length}
                     <h3>Votre panier est vide</h3>
                 {:else}
-                    {#each data.cart.items as item}
+                    {#each (data as any).cart.items as item}
                     {@const article = data.articles.find(a=>a.id === item.article_id)}
                     <span class="cart-item">
                         <p>{item.quantity} {article?.title}</p>
@@ -111,7 +111,7 @@
 <style>
 .page-content {
     flex-direction: row;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: flex-start;
     gap: 2rem;
 }
@@ -119,6 +119,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 2rem;
+    justify-content: flex-start;
 }
 aside {
     z-index: 5;
@@ -139,7 +140,14 @@ aside {
     flex-direction: column;
     gap: 1rem;
 }
-.search { gap: 0.7rem; }
+.search label {
+    font-family: "Artistic", serif;
+    font-size: 2.1em;
+    font-weight: 600;
+    color: var(--text);
+}
+.search {
+    gap: 0.7rem; }
 .cart-item {
     width: 100%;
     padding: 0.5rem;
