@@ -210,7 +210,7 @@
     font-family: "Visibility", serif;
     border-radius: 0;
 }
-.row:hover { background-color: var(--background); color: var(--text); }
+.row:hover { color: var(--text); background-color: var(--background);}
 .row img {
     width: 64px;
     height: 64px;
@@ -223,7 +223,7 @@
 .row .info .meta { font-size: 0.8rem; opacity: 0.7; }
 .row .slug code { font-family: monospace; font-size: 0.85rem; opacity: 0.8; }
 
-.edit { padding: 1rem; border-top: 2px solid var(--text); background-color: var(--background); }
+.edit { padding: 1rem; border-top: 2px solid var(--text) }
 .form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
 .form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: #2c2118; }
 .form label input, .form label select, .form label textarea { background-color: #fff; color: #2c2118; border-color: #bbb; }

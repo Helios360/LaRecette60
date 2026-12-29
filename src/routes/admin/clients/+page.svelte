@@ -156,7 +156,7 @@
     color: #444;
 }
 .role-tag.admin { background-color: var(--cta-secondary); color: var(--cta-secondary-text); }
-.edit { padding: 1rem; border-top: 2px solid var(--text); background-color: var(--background); }
+.edit { padding: 1rem; border-top: 2px solid var(--text); }
 .meta { font-family: "Visibility", serif; font-size: 0.85rem; opacity: 0.8; margin-bottom: 0.7rem; }
 .meta code { font-family: monospace; }
 .form {

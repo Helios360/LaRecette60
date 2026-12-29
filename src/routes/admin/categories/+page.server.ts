@@ -9,6 +9,7 @@ import {
     getCategory,
     listCategoriesWithCounts,
     listCategoryOptions,
+    listOptionTypes,
     updateCategory
 } from "$lib/server/admin";
 
@@ -22,14 +23,18 @@ function parseName(form: FormData): { name: string } | { error: string } {
 export const load: PageServerLoad = async () => {
     const categories = await listCategoriesWithCounts();
     const [optionRows] = await db.query(
-        `SELECT * FROM article_options ORDER BY category_id, sort_order, id`
+        `SELECT ao.*, ot.name AS option_type_name, ot.label AS option_type_label
+         FROM article_options ao
+         JOIN option_types ot ON ot.id = ao.option_type_id
+         ORDER BY ao.category_id, ot.sort_order, ao.sort_order, ao.id`
     );
     const optionsByCategory: Record<number, any[]> = {};
     for (const row of (optionRows as any[])) {
         if (!optionsByCategory[row.category_id]) optionsByCategory[row.category_id] = [];
         optionsByCategory[row.category_id].push(row);
     }
-    return { categories, optionsByCategory };
+    const optionTypes = await listOptionTypes();
+    return { categories, optionsByCategory, optionTypes };
 };
 
 export const actions: Actions = {
@@ -86,13 +91,13 @@ export const actions: Actions = {
     createOption: async ({ request }) => {
         const form = await request.formData();
         const category_id = Number(form.get("category_id"));
-        const option_type = String(form.get("option_type") ?? "").trim();
+        const option_type_id = Number(form.get("option_type_id"));
         const label = String(form.get("label") ?? "").trim();
         const price_modifier = Number(String(form.get("price_modifier") ?? "0").replace(",", "."));
         const sort_order = Number(form.get("sort_order") ?? "0");
         const required = form.get("required") === "on";
-        if (!category_id || !option_type || !label) return fail(400, { error: "Type et libellé requis" });
-        await createCategoryOption({ category_id, option_type, label, price_modifier, sort_order, required });
+        if (!category_id || !option_type_id || !label) return fail(400, { error: "Type et libellé requis" });
+        await createCategoryOption({ category_id, option_type_id, label, price_modifier, sort_order, required });
         return { success: true, message: "Option ajoutée" };
     },
     deleteOption: async ({ request }) => {

@@ -88,7 +88,7 @@
                                 <summary>Options ({data.optionsByCategory[cat.id]?.length ?? 0})</summary>
                                 {#each data.optionsByCategory[cat.id] ?? [] as opt}
                                     <div class="option-row">
-                                        <span class="opt-type">{opt.option_type}</span>
+                                        <span class="opt-type">{opt.option_type_label ?? opt.option_type_name}</span>
                                         <span class="opt-label">{opt.label}</span>
                                         <span class="opt-price">{opt.price_modifier > 0 ? '+' : ''}{opt.price_modifier} €</span>
                                         <form method="POST" action="?/deleteOption" use:enhance>
@@ -99,7 +99,12 @@
                                 {/each}
                                 <form method="POST" action="?/createOption" use:enhance class="option-form">
                                     <input type="hidden" name="category_id" value={cat.id} />
-                                    <input type="text" name="option_type" placeholder="Type (portion, parfum...)" required />
+                                    <select name="option_type_id" required>
+                                        <option value="">Type*</option>
+                                        {#each data.optionTypes as ot (ot.id)}
+                                            <option value={ot.id}>{ot.label}</option>
+                                        {/each}
+                                    </select>
                                     <input type="text" name="label" placeholder="Libellé" required />
                                     <input type="number" step="0.01" name="price_modifier" placeholder="€" />
                                     <input type="number" name="sort_order" placeholder="Ordre" value="0" />
@@ -161,7 +166,7 @@
 .row .info { display: flex; flex-direction: column; gap: 0.2rem; }
 .row .info .meta { font-size: 0.8rem; opacity: 0.7; }
 
-.edit { padding: 1rem; border-top: 2px solid var(--text); background-color: var(--background); }
+.edit { padding: 1rem; border-top: 2px solid var(--text); }
 .form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
 .form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--text); }
 .form .wide { grid-column: 1 / -1; }
