@@ -25,7 +25,7 @@
         {/each}
         <button onclick={()=>popup.close()}>Retour</button>
     </dialog>
-    <img src="{data.img}" alt="{data.title}" class="card-img">
+    <img src="{data.img}" alt="{data.title}" class="card-img" loading="lazy" decoding="async">
     <span class="infos">
         <h3>{data.title}</h3>
         <h4>{data.subtitle}</h4>
@@ -42,10 +42,11 @@
     width: 300px;
     border-radius: var(--smaller-radius);
     overflow: hidden;
-    background-color: var(--primary);
+    background-color: var(--surface);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 .card-img {
     height: 200px;
@@ -67,9 +68,9 @@ button { width: 100%; }
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--primary)
+    color: var(--text)
 }
-.seemore:hover {color:var(--secondary)}
+.seemore:hover {color: var(--headers)}
 @media (max-width:614px){
     .card {
         width: 100%;

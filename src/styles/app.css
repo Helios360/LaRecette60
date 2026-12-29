@@ -48,12 +48,14 @@ input {
     src: url("/Fonts/Nickainley/Nickainley.ttf");
     font-weight: 500;
     font-style: normal;
+    font-display: swap;
 }
 @font-face {
     font-family: "Visibility";
     src: url("/Fonts/Arimo/Arimo-VariableFont_wght.ttf");
-    font-weight: 200 !important;
+    font-weight: 200;
     font-style: normal;
+    font-display: swap;
 }
 
 /* Base */
@@ -62,15 +64,29 @@ input {
     scrollbar-width: none;
 }
 :root {
-    --primary: rgb(255, 224, 197);
-    --secondary: rgb(195, 106, 62);
-    --tertiary: rgb(240, 182, 182);
-    --headers: rgb(146, 86, 39);
+    /* Palette */
+    --primary: #F59B87;
+    --secondary: #BA8764;
+    --tertiary: #FFF9F2;
+    --headers: #F59B87; /*#C1CFB4*/
+
+    /* Semantic */
+    --text: #FFF9F2;
+    --surface: #BA8764;
+    --background: #E8D6C1;
+
+    /* CTA */
+    --cta: var(--primary);
+    --cta-text: var(--tertiary);
+    --cta-hover: none;
+    --outline: var(--primary);
+    --cta-secondary: var(--secondary);
+    --cta-secondary-text: var(--tertiary);
+
     --bigger-radius: 30px;
     --smaller-radius: 12px;
-    transition: all 0.5s ease;
 }
-body { background-color: var(--tertiary); }
+body { background-color: var(--background); }
 main { border-radius: 20px; }
 br { margin: 10px; }
 
@@ -78,63 +94,66 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px;
+    padding: 20px 40px;
     width: 100%;
     position: fixed;
     font-family: "Artistic", serif;
     font-weight: lighter;
-    z-index: 5;
+    z-index: 50;
 }
 nav {
     display: flex;
     align-items: center;
-    color: var(--primary);
+    color: var(--tertiary);
     font-size: 1.5rem;
     gap: 2rem;
 }
 footer {
-    background-color: var(--primary);
+    background-color: var(--surface);
     padding: 50px;
     display: flex;
-    color: var(--secondary);
+    color: var(--text);
     align-items: center;
     justify-content: space-between;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 /* Typography */
 p {
     font-family: "Visibility", serif;
-    font-size: 19px;
+    font-size: 1.4em;
     font-weight: 400;
-    color: var(--secondary);
+    color: var(--text);
     line-height: 1;
 }
 hr {
     width: 100%;
-    color: var(--secondary);
-    border: solid 2px var(--secondary);
+    color: var(--text);
+    border: solid 2px var(--text);
 }
 h1 {
     font-family: "Artistic", serif;
-    font-size: 3.2rem;
+    font-size: 10em;
+    font-weight: 900;
     color: var(--headers);
 }
 h2 {
-    font-family: "Visibility", serif;
-    font-size: 1.5rem;
-    font-weight: 500;
+    font-family: "Artistic", serif;
+    font-size: 3em;
+    font-weight: 800;
     color: var(--headers);
 }
 h3 {
     font-family: "Artistic", serif;
-    font-size: 1.7rem;
+    font-size: 2.1em;
     font-weight: 600;
-    color: var(--secondary);
+    color: var(--text);
 }
 h4 {
     font-family: "Visibility", serif;
-    font-size: 1.1rem;
-    color: var(--secondary);
+    font-size: 1.4em;
+    font-weight: 500;
+    color: var(--text);
 }
 em { font-style: italic; }
 pre {
@@ -153,32 +172,32 @@ ul {
 }
 li {
     padding-left: 1.5rem;
-    color: var(--secondary);
+    color: var(--text);
 }
 
 /* Form controls */
 button {
     font-weight: 600;
-    border: 2px solid var(--secondary);
-    background-color: var(--secondary);
+    border: 2px solid var(--cta);
+    background-color: var(--cta);
     border-radius: var(--smaller-radius);
-    color: var(--primary);
+    color: var(--cta-text);
     padding: 0.5rem 1rem;
     cursor: pointer;
     transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 button:hover {
-    background-color: var(--primary);
-    color: var(--secondary);
+    background-color: var(--cta-hover);
+    color: var(--cta-text);
 }
 input,
 select {
     padding: 0.5rem;
-    border: solid 2px var(--secondary);
+    border: solid 2px var(--text);
     border-radius: var(--smaller-radius);
     background-color: transparent;
     font-size: 1rem;
-    color: var(--secondary);
+    color: var(--text);
 }
 input { box-sizing: border-box; }
 input:focus { outline: none; }
@@ -187,18 +206,19 @@ dialog[open] {
     flex-direction: column;
     gap: 1rem;
     border: none;
-    background-color: var(--primary);
+    background-color: var(--surface);
     border-radius: 14px;
     padding: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 /* Shared layout: every route mounts a .page-content container with optional bg canvas */
 .page-content {
     position: relative;
     width: 100%;
-    background-color: var(--tertiary);
+    background-color: var(--background);
     margin-top: -25px;
-    border-radius: var(--bigger-radius) var(--bigger-radius) 0 0;
+    border-radius: 0;
     padding: 4rem 3rem;
     display: flex;
     flex-direction: column;
@@ -221,9 +241,10 @@ dialog[open] {
 
 /* bordered surface used by about sections, account cards, info cards */
 .card {
-    background-color: var(--primary);
+    background-color: var(--surface);
     border-radius: var(--smaller-radius);
-    color: var(--secondary);
+    color: var(--text);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 /* Two-column flex layout used by intro/story/decors sections */
@@ -239,11 +260,7 @@ dialog[open] {
 .split-content p { margin: 0 0 1rem; line-height: 1.6; }
 
 /* Section heading using the display font */
-.section-title {
-    font-family: "Artistic", serif;
-    font-size: 2rem;
-    color: var(--headers);
-}
+
 
 /* CTA link styled as a button (solid + outline variant) */
 .cta {
@@ -251,24 +268,40 @@ dialog[open] {
     font-size: 1.2rem;
     display: inline-block;
     text-align: center;
-    border: 2px solid var(--secondary);
-    background-color: var(--secondary);
-    color: var(--primary);
+    border: 2px solid var(--cta);
+    background-color: var(--cta);
+    color: var(--cta-text);
     padding: 0.8rem 1.8rem;
     border-radius: var(--smaller-radius);
     transition: all 0.4s ease-in-out;
 }
 .cta:hover {
-    background-color: var(--primary);
-    color: var(--secondary);
+    background-color: var(--cta-hover);
+    color: var(--cta-text);
+    translate: 0 -2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 .cta.outline {
     background-color: transparent;
-    color: var(--secondary);
+    color: var(--outline);
+    border-color: var(--outline);
 }
 .cta.outline:hover {
-    background-color: var(--secondary);
-    color: var(--primary);
+    background-color: var(--outline);
+    color: var(--cta-text);
+    translate: 0 -2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.cta.secondary {
+    background-color: var(--cta-secondary);
+    color: var(--cta-secondary-text);
+    border-color: var(--cta-secondary);
+}
+.cta.secondary:hover {
+    background-color: var(--cta-hover);
+    color: var(--cta-text);
+    translate: 0 -2px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .buttons-holder {
@@ -277,6 +310,24 @@ dialog[open] {
     width: 100%;
 }
 .buttons-holder > * { flex: 1; }
+
+/* Cloud hero animations */
+@keyframes cross-right {
+    from { margin-left: -100%; }
+    to { margin-left: 100vw; }
+}
+@keyframes cross-left {
+    from { margin-left: 100vw; }
+    to { margin-left: -100%; }
+}
+@keyframes float {
+    0%, 100% { translate: 0 -15px; }
+    50% { translate: 0 15px; }
+}
+@keyframes breathe {
+    0%, 100% { scale: 1.3; }
+    50% { scale: 1.4; }
+}
 
 @media (max-width: 800px), (hover: none), (pointer: coarse) {
     .page-content { padding: 2rem 1rem; }
