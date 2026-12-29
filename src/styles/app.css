@@ -65,10 +65,10 @@ input {
 }
 :root {
     /* Palette — pastel */
-    --primary: #F5B7A1;
+    --primary: #D48A72;
     --secondary: #D4A88C;
     --tertiary: #FFF9F2;
-    --headers: #F5B7A1;
+    --headers: #C0725A;
 
     /* Semantic */
     --text: #FFF9F2;

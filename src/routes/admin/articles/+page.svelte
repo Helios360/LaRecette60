@@ -250,7 +250,8 @@
 
 .edit { padding: 1rem; border-top: 2px solid var(--text); background-color: var(--background); }
 .form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-.form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--text); }
+.form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: #2c2118; }
+.form label input, .form label select, .form label textarea { background-color: #fff; color: #2c2118; border-color: #bbb; }
 .form .wide { grid-column: 1 / -1; }
 .form textarea {
     padding: 0.5rem;
@@ -276,7 +277,7 @@
 .opt-del { background: transparent; border: none; color: #a83232; font-size: 1.2rem; padding: 0 0.3rem; cursor: pointer; }
 .opt-del:hover { background: transparent; color: #6b1f1f; }
 .option-form { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-top: 0.5rem; padding: 0.5rem; background: var(--surface); border-radius: var(--smaller-radius); }
-.option-form input { padding: 0.3rem; font-size: 0.85rem; }
+.option-form input { padding: 0.3rem; font-size: 0.85rem; background-color: #fff; color: #2c2118; border-color: #bbb; }
 .option-form label { font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; }
 .option-form button { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
 @media (max-width: 800px) {

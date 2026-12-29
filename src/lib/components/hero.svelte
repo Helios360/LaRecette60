@@ -224,7 +224,7 @@
         overflow: hidden;
         width: 100%;
         background-image:
-            linear-gradient(rgba(255, 185, 216, 0.6), rgba(251, 179, 255, 0.4)),
+            linear-gradient(rgba(245, 183, 161, 0.6), rgba(245, 183, 161, 0.4)),
             var(--hero-bg);
         background-size: cover;
         background-position: 50%;
