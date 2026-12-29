@@ -94,7 +94,18 @@ export async function getOrder(id: string) {
          ORDER BY ci.id DESC`,
         [id]
     );
-    return { ...order, items: itemRows as any[] };
+    const items = await Promise.all((itemRows as any[]).map(async (item) => {
+        const [optRows] = await db.query(
+            `SELECT cio.article_option_id, ao.label, ao.price_modifier, ot.label AS option_type_label
+             FROM cart_item_options cio
+             JOIN article_options ao ON ao.id = cio.article_option_id
+             JOIN option_types ot ON ot.id = ao.option_type_id
+             WHERE cio.cart_item_id = ?`,
+            [item.id]
+        );
+        return { ...item, selected_options: optRows as any[] };
+    }));
+    return { ...order, items };
 }
 
 export async function updateOrder(
@@ -218,12 +229,39 @@ export async function deleteCategory(id: number) {
     await db.query(`DELETE FROM categories WHERE id = ?`, [id]);
 }
 
+// --- Option types ---
+
+export type OptionType = {
+    id: number;
+    name: string;
+    label: string;
+    sort_order: number;
+};
+
+export async function listOptionTypes(): Promise<OptionType[]> {
+    const [rows] = await db.query(`SELECT * FROM option_types ORDER BY sort_order, id`);
+    return rows as OptionType[];
+}
+
+export async function createOptionType(fields: { name: string; label: string; sort_order?: number }) {
+    await db.query(
+        `INSERT INTO option_types (name, label, sort_order) VALUES (?, ?, ?)`,
+        [fields.name, fields.label, fields.sort_order ?? 0]
+    );
+}
+
+export async function deleteOptionType(id: number) {
+    await db.query(`DELETE FROM option_types WHERE id = ?`, [id]);
+}
+
 // --- Category options (customization) ---
 
 export type CategoryOption = {
     id: number;
     category_id: number;
-    option_type: string;
+    option_type_id: number;
+    option_type_name?: string;
+    option_type_label?: string;
     label: string;
     price_modifier: number;
     sort_order: number;
@@ -232,7 +270,11 @@ export type CategoryOption = {
 
 export async function listCategoryOptions(categoryId: number): Promise<CategoryOption[]> {
     const [rows] = await db.query(
-        `SELECT * FROM article_options WHERE category_id = ? ORDER BY sort_order, id`,
+        `SELECT ao.*, ot.name AS option_type_name, ot.label AS option_type_label
+         FROM article_options ao
+         JOIN option_types ot ON ot.id = ao.option_type_id
+         WHERE ao.category_id = ?
+         ORDER BY ot.sort_order, ao.sort_order, ao.id`,
         [categoryId]
     );
     return rows as CategoryOption[];
@@ -240,16 +282,16 @@ export async function listCategoryOptions(categoryId: number): Promise<CategoryO
 
 export async function createCategoryOption(fields: {
     category_id: number;
-    option_type: string;
+    option_type_id: number;
     label: string;
     price_modifier?: number;
     sort_order?: number;
     required?: boolean;
 }) {
     await db.query(
-        `INSERT INTO article_options (category_id, option_type, label, price_modifier, sort_order, required)
+        `INSERT INTO article_options (category_id, option_type_id, label, price_modifier, sort_order, required)
          VALUES (?, ?, ?, ?, ?, ?)`,
-        [fields.category_id, fields.option_type, fields.label, fields.price_modifier ?? 0, fields.sort_order ?? 0, fields.required ?? false]
+        [fields.category_id, fields.option_type_id, fields.label, fields.price_modifier ?? 0, fields.sort_order ?? 0, fields.required ?? false]
     );
 }
 

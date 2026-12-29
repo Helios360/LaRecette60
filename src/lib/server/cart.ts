@@ -45,14 +45,25 @@ export async function getCartById(cartId: string) {
 
 	const [itemRows] = await db.query(
 		`
-		SELECT *
-		FROM cart_items
-		WHERE cart_id = ?
-		ORDER BY id DESC
+		SELECT ci.*
+		FROM cart_items ci
+		WHERE ci.cart_id = ?
+		ORDER BY ci.id DESC
 		`,
 		[cartId]
 	);
-	return { ...cart, items: itemRows as any[] };
+	const items = await Promise.all((itemRows as any[]).map(async (item) => {
+		const [optRows] = await db.query(
+			`SELECT cio.article_option_id, ao.label, ao.price_modifier, ot.label AS option_type_label
+			 FROM cart_item_options cio
+			 JOIN article_options ao ON ao.id = cio.article_option_id
+			 JOIN option_types ot ON ot.id = ao.option_type_id
+			 WHERE cio.cart_item_id = ?`,
+			[item.id]
+		);
+		return { ...item, selected_options: optRows as any[] };
+	}));
+	return { ...cart, items };
 }
 
 export async function createGuestCart(cookies: Cookies) {
@@ -145,6 +156,62 @@ export async function addItemToCart(
 	await recomputeCartTotal(cart!.id);
 	return getCartById(cart!.id);
 }
+
+export async function addItemToCartWithOptions(
+	cookies: Cookies,
+	user: SessionUser,
+	articleId: number,
+	optionIds: number[]
+) {
+	const cart = await resolveCart(cookies, user);
+	const sortedIds = [...optionIds].sort((a, b) => a - b);
+	const sig = sortedIds.join(',');
+
+	// Find existing matching item
+	const [existingRows] = await db.query(
+		`SELECT ci.id FROM cart_items ci
+		 LEFT JOIN cart_item_options cio ON cio.cart_item_id = ci.id
+		 WHERE ci.cart_id = ? AND ci.article_id = ?
+		 GROUP BY ci.id
+		 HAVING COUNT(cio.article_option_id) = ?
+		    AND COALESCE(GROUP_CONCAT(cio.article_option_id ORDER BY cio.article_option_id SEPARATOR ','), '') = ?`,
+		[cart!.id, articleId, optionIds.length, sig]
+	);
+	const existing = (existingRows as any[])[0];
+
+	// Get total modifier price
+	const [modRows] = await db.query(
+		`SELECT COALESCE(SUM(price_modifier), 0) AS total FROM article_options WHERE id IN (${optionIds.length ? optionIds.map(() => '?').join(',') : 'NULL'})`,
+		optionIds
+	);
+	const totalMod = (modRows as any[])[0]?.total ?? 0;
+
+	if (existing) {
+		await db.query(
+			`UPDATE cart_items
+			 SET quantity = quantity + 1,
+			     unit_price = (quantity + 1) * ((SELECT price FROM articles WHERE id = ?) + ?)
+			 WHERE id = ?`,
+			[articleId, totalMod, existing.id]
+		);
+	} else {
+		const [result]: any = await db.query(
+			`INSERT INTO cart_items (cart_id, article_id, slices, quantity, unit_price)
+			 VALUES (?, ?, 1, 1, 1 * ((SELECT price FROM articles WHERE id = ?) + ?))`,
+			[cart!.id, articleId, articleId, totalMod]
+		);
+		const cartItemId = result.insertId;
+		// Store selected options
+		for (const optId of optionIds) {
+			await db.query(
+				`INSERT INTO cart_item_options (cart_item_id, article_option_id) VALUES (?, ?)`,
+				[cartItemId, optId]
+			);
+		}
+	}
+	await recomputeCartTotal(cart!.id);
+	return getCartById(cart!.id);
+}
 export async function deleteItemFromCart(
 	cookies: Cookies,
 	user: SessionUser,
@@ -206,7 +273,18 @@ export async function getCartItems(cartId: string) {
 		`,
 		[cartId]
 	);
-	return rows as any[];
+	const items = await Promise.all((rows as any[]).map(async (item) => {
+		const [optRows] = await db.query(
+			`SELECT cio.article_option_id, ao.label, ao.price_modifier, ot.label AS option_type_label
+			 FROM cart_item_options cio
+			 JOIN article_options ao ON ao.id = cio.article_option_id
+			 JOIN option_types ot ON ot.id = ao.option_type_id
+			 WHERE cio.cart_item_id = ?`,
+			[item.id]
+		);
+		return { ...item, selected_options: optRows as any[] };
+	}));
+	return items;
 }
 
 export async function clearCart(cartId: string) {

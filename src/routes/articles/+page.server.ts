@@ -19,7 +19,10 @@ export const load: PageServerLoad = async ({cookies, locals}) => {
     }));
     const cart = await resolveCart(cookies, user);
     const [optionRows] = await db.query(
-        `SELECT * FROM article_options ORDER BY category_id, sort_order, id`
+        `SELECT ao.*, ot.name AS option_type_name, ot.label AS option_type_label
+         FROM article_options ao
+         JOIN option_types ot ON ot.id = ao.option_type_id
+         ORDER BY ao.category_id, ot.sort_order, ao.sort_order, ao.id`
     );
     const optionsByCategory: Record<number, any[]> = {};
     for (const row of (optionRows as any[])) {
