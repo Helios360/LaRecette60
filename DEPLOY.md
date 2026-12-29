@@ -1,6 +1,6 @@
 # Deploying La Recette to Hostinger (Node.js)
 
-This app is a SvelteKit project (in `la-recette/`) that builds with
+This app is a SvelteKit project (at the repo root) that builds with
 `@sveltejs/adapter-node` and runs as a long-lived Node process. MySQL is
 expected to be provided remotely by Hostinger's managed MySQL.
 
@@ -19,7 +19,7 @@ expected to be provided remotely by Hostinger's managed MySQL.
 ## 2. Configure environment variables
 
 In the Node.js app's *Environment Variables* panel, set everything from
-`la-recette/.env.example`. Minimum required for production:
+`.env.example`. Minimum required for production:
 
 | Variable | Value |
 | --- | --- |
@@ -75,7 +75,7 @@ Then start: `node build` (or let Hostinger's Node manager do it).
 
 ### B. Build on the server
 
-Upload the full `la-recette/` source (minus `node_modules/`, `.svelte-kit/`,
+Upload the full source (minus `node_modules/`, `.svelte-kit/`,
 `build/`, `.env`), then on the server:
 
 ```sh
