@@ -29,7 +29,6 @@
     <span class="infos">
         <h3>{data.title}</h3>
         <h4>{data.subtitle}</h4>
-        <p>Tailles : {data.options.map((o: any) => o.label.replace(/\D/g, '')).join(', ')}</p>
         <span class="buttons-holder">
             <a class="cta seemore" href="/articles/{data.seemore}">VOIR PLUS</a>
             <button onclick={()=>popup.showModal()}>AJOUTER</button>
@@ -52,8 +51,10 @@
     color: var(--card-text, var(--text));
 }
 .card-img {
-    height: 200px;
-    object-fit: cover;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
 }
 .infos {
     padding: 1rem;
