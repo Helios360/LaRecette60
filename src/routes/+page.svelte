@@ -68,10 +68,10 @@
 
     <section class="gallery-section">
         <h2 class="section-title gallery-title">Decouvrez la carte .</h2>
-        <p class="gallery-subtitle">Cliquez sur une catégorie pour la parcourir</p>
+        <p class="gallery-subtitle"></p>
         <div class="menu-gallery">
             {#each galleryItems as item, idx (item.category.id)}
-                <a href="/articles?category={item.category.id}" aria-label={item.category.name} data-label={item.category.name}>
+                <a href="/articles?category={item.category.id}" aria-label={item.category.name}>
                     {#if item.articles.length === 0}
                         <div class="slide-placeholder"></div>
                     {:else}
@@ -86,6 +86,7 @@
                             />
                         {/each}
                     {/if}
+                    <span class="category-label">{item.category.name}</span>
                 </a>
             {/each}
         </div>
@@ -201,26 +202,19 @@
     transition: opacity 1s ease-in-out;
 }
 .menu-gallery > a > .slide.active { opacity: 1; }
-.menu-gallery > a::after {
-    content: attr(data-label);
-    font-family: "Artistic", serif;
+.menu-gallery > a > .category-label {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary);
-    font-size: 2.5rem;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 1rem;
+    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+    color: var(--tertiary);
+    font-family: "Artistic", serif;
+    font-size: 1.6rem;
     text-align: center;
-    opacity: 0;
-    transition: opacity 0.3s;
     pointer-events: none;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 6px;
 }
-.menu-gallery > a:hover::after { opacity: 1; }
 .slide-placeholder {
     width: 100%;
     height: 100%;

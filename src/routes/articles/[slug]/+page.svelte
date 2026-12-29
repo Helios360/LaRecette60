@@ -58,6 +58,23 @@
             <p class="meta"><strong>Tailles disponibles :</strong> {article.slices}</p>
             <p class="meta"><strong>Prix :</strong> {article.price} € / part</p>
 
+            {#if data.options.length}
+                <div class="options">
+                    <h4>Personnalisation</h4>
+                    {#each data.options as opt (opt.id)}
+                        <label class="option-item">
+                            <input type="checkbox" /> {opt.label}
+                            {#if opt.price_modifier > 0}
+                                <span class="opt-plus">+{opt.price_modifier} €</span>
+                            {/if}
+                            {#if opt.required}
+                                <span class="opt-req">*</span>
+                            {/if}
+                        </label>
+                    {/each}
+                </div>
+            {/if}
+
             {#if article.details_html}
                 <div class="details">
                     {@html article.details_html}
@@ -145,6 +162,12 @@
     transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
 .back:hover { background-color: var(--outline); color: var(--cta-text); }
+
+.options { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.options h4 { font-family: "Artistic", serif; font-size: 1.2rem; color: var(--headers); margin-bottom: 0.2rem; }
+.option-item { display: flex; align-items: center; gap: 0.5rem; font-family: "Visibility", serif; font-size: 0.95rem; color: var(--text); cursor: pointer; }
+.opt-plus { font-size: 0.85rem; opacity: 0.8; }
+.opt-req { color: var(--primary); }
 
 @media (max-width: 800px), (hover: none), (pointer: coarse) {
     .detail { flex-direction: column; padding: 1rem; }

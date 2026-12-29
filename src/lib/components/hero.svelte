@@ -167,8 +167,8 @@
             <div
                 class={{ cloud: true, paused: hoveredId === cloud.id }}
                 style="
-                    width: {cloud.width}px;
-                    height: {cloud.height}px;
+                    width: min({cloud.width}px, 80vw);
+                    height: min({cloud.height}px, 50vw);
                     background-image: url('{cloud.src}');
                     animation:
                         cross-{cloud.direction} {cloud.speed}s linear infinite,
@@ -258,8 +258,9 @@
 
     .hero-text h1 {
         font-size: clamp(3rem, 10vw, 10em);
-        line-height: 0.9;
-        text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        line-height: 1.1;
+        letter-spacing: 0.04em;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.15), 0 4px 12px rgba(0,0,0,0.1);
     }
 
     .hero-text p {

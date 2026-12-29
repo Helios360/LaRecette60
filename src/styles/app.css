@@ -64,16 +64,16 @@ input {
     scrollbar-width: none;
 }
 :root {
-    /* Palette */
-    --primary: #F59B87;
-    --secondary: #BA8764;
+    /* Palette — pastel */
+    --primary: #F5B7A1;
+    --secondary: #D4A88C;
     --tertiary: #FFF9F2;
-    --headers: #F59B87; /*#C1CFB4*/
+    --headers: #F5B7A1;
 
     /* Semantic */
     --text: #FFF9F2;
-    --surface: #BA8764;
-    --background: #E8D6C1;
+    --surface: #D4A88C;
+    --background: #F5E6D3;
 
     /* CTA */
     --cta: var(--primary);
@@ -134,25 +134,25 @@ hr {
 h1 {
     font-family: "Artistic", serif;
     font-size: 10em;
-    font-weight: 900;
+    font-weight: 600;
     color: var(--headers);
 }
 h2 {
     font-family: "Artistic", serif;
     font-size: 3em;
-    font-weight: 800;
+    font-weight: 500;
     color: var(--headers);
 }
 h3 {
     font-family: "Artistic", serif;
     font-size: 2.1em;
-    font-weight: 600;
+    font-weight: 400;
     color: var(--text);
 }
 h4 {
     font-family: "Visibility", serif;
     font-size: 1.4em;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--text);
 }
 em { font-style: italic; }

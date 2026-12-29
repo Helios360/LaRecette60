@@ -92,3 +92,13 @@ CREATE TABLE cart_items (
     CONSTRAINT cart_items_cart_fk FOREIGN KEY (cart_id) REFERENCES carts(id) ON DELETE CASCADE,
     CONSTRAINT cart_items_article_fk FOREIGN KEY (article_id) REFERENCES articles(id)
 );
+CREATE TABLE article_options (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    article_id INT NOT NULL,
+    option_type VARCHAR(50) NOT NULL,
+    label VARCHAR(200) NOT NULL,
+    price_modifier DECIMAL(10,2) NOT NULL DEFAULT 0,
+    sort_order INT NOT NULL DEFAULT 0,
+    required BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT fk_option_article FOREIGN KEY (article_id) REFERENCES articles(id) ON DELETE CASCADE
+);
