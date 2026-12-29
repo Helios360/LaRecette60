@@ -67,6 +67,8 @@ CREATE TABLE articles (
     slices VARCHAR(100) NOT NULL,
     price DECIMAL(10,2) NOT NULL,
     details_html TEXT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT category_fk FOREIGN KEY (category_id) REFERENCES categories(id)
 );
 CREATE TABLE carts (

@@ -142,6 +142,7 @@ export async function addItemToCart(
 			[cart!.id, articleId, slices, slices, articleId]
 		);
 	}
+	await recomputeCartTotal(cart!.id);
 	return getCartById(cart!.id);
 }
 export async function deleteItemFromCart(
@@ -176,6 +177,7 @@ export async function deleteItemFromCart(
 	} else {
 		await db.query(`DELETE FROM cart_items WHERE id = ?`, [existing.id]);
 	}
+	await recomputeCartTotal(cart!.id);
 	return getCartById(cart!.id);
 }
 export async function getCartHistoryForUser(userId: string) {
@@ -304,4 +306,11 @@ export async function mergeCartIntoUserCart(sourceCartId: string, targetCartId: 
 	}
 	await db.query(`DELETE FROM cart_items WHERE cart_id = ?`, [sourceCartId]);
 	await db.query(`DELETE FROM carts WHERE id = ?`, [sourceCartId]);
+}
+
+async function recomputeCartTotal(cartId: string) {
+	await db.query(
+		`UPDATE carts SET total_amount = (SELECT COALESCE(SUM(unit_price), 0) FROM cart_items WHERE cart_id = ?) WHERE id = ?`,
+		[cartId, cartId]
+	);
 }
