@@ -20,7 +20,7 @@
             }}>
             <input type="hidden" name="articleId" value={data.itemId}/>
             <input type="hidden" name="slices" value={Number(opt.label.replace(/\D/g, ''))}/>
-            <button type="submit">{opt.label}</button>
+            <button type="submit">{Number(opt.label.replace(/\D/g, ''))} parts</button>
         </form>
         {/each}
         <button onclick={()=>popup.close()}>Retour</button>
@@ -29,7 +29,7 @@
     <span class="infos">
         <h3>{data.title}</h3>
         <h4>{data.subtitle}</h4>
-        <p>Tailles : {data.options.map((o: any) => o.label).join(', ')}</p>
+        <p>Tailles : {data.options.map((o: any) => o.label.replace(/\D/g, '')).join(', ')}</p>
         <span class="buttons-holder">
             <a class="cta seemore" href="/articles/{data.seemore}">VOIR PLUS</a>
             <button onclick={()=>popup.showModal()}>AJOUTER</button>
@@ -42,11 +42,14 @@
     width: 300px;
     border-radius: var(--smaller-radius);
     overflow: hidden;
-    background-color: var(--surface);
+    background-color: var(--card-bg, var(--surface));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+.card .infos :where(h3, h4, p) {
+    color: var(--card-text, var(--text));
 }
 .card-img {
     height: 200px;
@@ -68,9 +71,8 @@ button { width: 100%; }
     display: flex;
     justify-content: center;
     align-items: center;
-    color: var(--text)
+    color: var(--card-text, var(--text));
 }
-.seemore:hover {color: var(--headers)}
 @media (max-width:614px){
     .card {
         width: 100%;

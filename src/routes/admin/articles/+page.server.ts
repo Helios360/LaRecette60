@@ -1,13 +1,9 @@
 import { fail } from "@sveltejs/kit";
-import { db } from "$lib/server/db";
 import type { Actions, PageServerLoad } from "./$types";
 import {
     createArticle,
-    createArticleOption,
     deleteArticle,
-    deleteArticleOption,
     getArticle,
-    listArticleOptions,
     listArticlesWithCategory,
     listCategories,
     updateArticle
@@ -52,16 +48,7 @@ export const load: PageServerLoad = async () => {
         listArticlesWithCategory(),
         listCategories()
     ]);
-    // Load options for every article in one query
-    const [optionRows] = await db.query(
-        `SELECT * FROM article_options ORDER BY article_id, sort_order, id`
-    );
-    const optionsByArticle: Record<number, any[]> = {};
-    for (const row of (optionRows as any[])) {
-        if (!optionsByArticle[row.article_id]) optionsByArticle[row.article_id] = [];
-        optionsByArticle[row.article_id].push(row);
-    }
-    return { articles, categories, optionsByArticle };
+    return { articles, categories };
 };
 
 export const actions: Actions = {
@@ -133,23 +120,4 @@ export const actions: Actions = {
         await deleteArticleImage(existing.cover_image_key);
         return { success: true, message: "Article supprimé" };
     },
-    createOption: async ({ request }) => {
-        const form = await request.formData();
-        const article_id = Number(form.get("article_id"));
-        const option_type = String(form.get("option_type") ?? "").trim();
-        const label = String(form.get("label") ?? "").trim();
-        const price_modifier = Number(String(form.get("price_modifier") ?? "0").replace(",", "."));
-        const sort_order = Number(form.get("sort_order") ?? "0");
-        const required = form.get("required") === "on";
-        if (!article_id || !option_type || !label) return fail(400, { error: "Type et libellé requis" });
-        await createArticleOption({ article_id, option_type, label, price_modifier, sort_order, required });
-        return { success: true, message: "Option ajoutée" };
-    },
-    deleteOption: async ({ request }) => {
-        const form = await request.formData();
-        const id = Number(form.get("id"));
-        if (!Number.isFinite(id)) return fail(400, { error: "ID invalide" });
-        await deleteArticleOption(id);
-        return { success: true, message: "Option supprimée" };
-    }
-};
+    };

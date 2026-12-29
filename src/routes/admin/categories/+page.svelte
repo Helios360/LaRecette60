@@ -82,6 +82,31 @@
                                     Supprimer la catégorie
                                 </button>
                             </form>
+
+                            <!-- Options de personnalisation -->
+                            <details class="options-section">
+                                <summary>Options ({data.optionsByCategory[cat.id]?.length ?? 0})</summary>
+                                {#each data.optionsByCategory[cat.id] ?? [] as opt}
+                                    <div class="option-row">
+                                        <span class="opt-type">{opt.option_type}</span>
+                                        <span class="opt-label">{opt.label}</span>
+                                        <span class="opt-price">{opt.price_modifier > 0 ? '+' : ''}{opt.price_modifier} €</span>
+                                        <form method="POST" action="?/deleteOption" use:enhance>
+                                            <input type="hidden" name="id" value={opt.id} />
+                                            <button type="submit" class="opt-del">×</button>
+                                        </form>
+                                    </div>
+                                {/each}
+                                <form method="POST" action="?/createOption" use:enhance class="option-form">
+                                    <input type="hidden" name="category_id" value={cat.id} />
+                                    <input type="text" name="option_type" placeholder="Type (portion, parfum...)" required />
+                                    <input type="text" name="label" placeholder="Libellé" required />
+                                    <input type="number" step="0.01" name="price_modifier" placeholder="€" />
+                                    <input type="number" name="sort_order" placeholder="Ordre" value="0" />
+                                    <label><input type="checkbox" name="required" /> Obligatoire</label>
+                                    <button type="submit">Ajouter</button>
+                                </form>
+                            </details>
                         </div>
                     {/if}
                 </li>
@@ -144,6 +169,18 @@
 .delete-form { margin-top: 0.7rem; display: flex; justify-content: flex-end; }
 .danger { background-color: #a83232; border-color: #a83232; }
 .danger:hover { background-color: var(--surface); color: #a83232; border-color: #a83232; }
+.options-section { margin-top: 1rem; border-top: 1px solid var(--text); padding-top: 0.7rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--text); }
+.options-section summary { cursor: pointer; font-weight: 600; margin-bottom: 0.5rem; }
+.option-row { display: flex; gap: 0.5rem; align-items: center; padding: 0.3rem 0; }
+.opt-type { font-weight: 600; min-width: 80px; }
+.opt-label { flex: 1; }
+.opt-price { min-width: 60px; text-align: right; font-size: 0.85rem; }
+.opt-del { background: transparent; border: none; color: #a83232; font-size: 1.2rem; padding: 0 0.3rem; cursor: pointer; }
+.opt-del:hover { background: transparent; color: #6b1f1f; }
+.option-form { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-top: 0.5rem; padding: 0.5rem; background: var(--surface); border-radius: var(--smaller-radius); }
+.option-form input { padding: 0.3rem; font-size: 0.85rem; background-color: #fff; color: #2c2118; border-color: #bbb; }
+.option-form label { font-size: 0.85rem; display: flex; align-items: center; gap: 0.3rem; }
+.option-form button { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
 @media (max-width: 800px) {
     .form { grid-template-columns: 1fr; }
 }

@@ -48,17 +48,16 @@
     });
 </script>
 <Hero
-    title="La Recette Patisserie"
+    title="Douceurs Artisanales"
     subtitle="Bienvenue dans un monde de douceur et de gourmandises"
-    cta="Commander"
+    cta="Voir nos gâteaux"
     link="articles"
     background="/images/cloud-background.webp"
     articles={data.articles as { id: number; slug: string; title: string; category_id: number }[]}
     />
 <div class="page-content home">
     <section class="gallery-section">
-        <h2 class="section-title gallery-title">Decouvrez la carte .</h2>
-        <p class="gallery-subtitle"></p>
+        <h2 class="section-title gallery-title">Découvrez la carte</h2>
         <div class="menu-gallery">
             {#each galleryItems as item, idx (item.category.id)}
                 <a href="/articles?category={item.category.id}" aria-label={item.category.name} class="category-card">
@@ -113,11 +112,7 @@
     gap: 0.5rem;
 }
 .gallery-title { text-align: center; }
-.gallery-subtitle {
-    font-style: italic;
-    margin-bottom: 1.5rem;
-    text-align: center;
-}
+
 .menu-gallery {
     width: 100%;
     display: grid;
@@ -127,16 +122,19 @@
 .category-card {
     display: flex;
     flex-direction: column;
-    background: var(--secondary);
     border-radius: 12px;
     overflow: hidden;
     transition: transform 0.3s, box-shadow 0.3s;
     text-decoration: none;
+    background: var(--card-bg, var(--secondary));
 }
 .category-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 24px rgba(0,0,0,0.15);
 }
+.menu-gallery > a:nth-child(3n+1) { --card-bg: var(--secondary); --card-label: var(--tertiary); }
+.menu-gallery > a:nth-child(3n+2) { --card-bg: var(--headers); --card-label: var(--tertiary); }
+.menu-gallery > a:nth-child(3n+3) { --card-bg: var(--tertiary); --card-label: #2c2118; }
 .card-image-wrap {
     position: relative;
     overflow: hidden;
@@ -157,7 +155,7 @@
 .card-image-wrap > .slide.active { opacity: 1; }
 .category-label {
     padding: 0.9rem 1rem 1rem;
-    color: var(--tertiary);
+    color: var(--card-label, var(--tertiary));
     font-family: "Artistic", serif;
     font-size: 1.4rem;
     text-align: center;

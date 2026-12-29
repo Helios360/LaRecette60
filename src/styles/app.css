@@ -100,6 +100,9 @@ header {
     font-family: "Artistic", serif;
     font-weight: lighter;
     z-index: 50;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background-color: rgba(245, 230, 211, 0.3);
 }
 nav {
     display: flex;
@@ -283,7 +286,7 @@ dialog[open] {
 }
 .cta.outline {
     background-color: transparent;
-    color: var(--outline);
+    color: var(--text);
     border-color: var(--outline);
 }
 .cta.outline:hover {

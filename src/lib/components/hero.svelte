@@ -1,9 +1,6 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-
-    function stripAccents(s: string): string {
-        return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
+    import { stripAccents } from '$lib/utils';
 
     let {
         title,
@@ -61,13 +58,13 @@
         floatSpeed: number; breatheSpeed: number; cakeSlot: boolean;
     }
     const baseClouds: BaseCloud[] = [
-        { id: 'cloud-3', src: '/images/clouds/3.png', width: 500, height: 300, top: 12, zIndex: 1, direction: 'right', speed: 22, floatSpeed: 4, breatheSpeed: 7, cakeSlot: true },
-        { id: 'cloud-2', src: '/images/clouds/2.png', width: 650, height: 550, top: 8, zIndex: 2, direction: 'left', speed: 28, floatSpeed: 5.5, breatheSpeed: 9, cakeSlot: true },
-        { id: 'cloud-1', src: '/images/clouds/1.png', width: 900, height: 650, top: 15, zIndex: 3, direction: 'right', speed: 40, floatSpeed: 6.5, breatheSpeed: 11, cakeSlot: true },
-        { id: 'cloud-4', src: '/images/clouds/4.webp', width: 350, height: 200, top: 10, zIndex: 0, direction: 'left', speed: 16, floatSpeed: 3.5, breatheSpeed: 6, cakeSlot: false },
-        { id: 'cloud-5', src: '/images/clouds/5.webp', width: 280, height: 160, top: 6, zIndex: 0, direction: 'right', speed: 14, floatSpeed: 4.2, breatheSpeed: 8, cakeSlot: false },
-        { id: 'cloud-6', src: '/images/clouds/6.webp', width: 400, height: 230, top: 10, zIndex: 1, direction: 'left', speed: 20, floatSpeed: 3.8, breatheSpeed: 10, cakeSlot: false },
-        { id: 'cloud-7', src: '/images/clouds/7.webp', width: 320, height: 180, top: 18, zIndex: 2, direction: 'right', speed: 18, floatSpeed: 5, breatheSpeed: 7.5, cakeSlot: false }
+        { id: 'cloud-3', src: '/images/clouds/3.png', width: 400, height: 240, top: 12, zIndex: 1, direction: 'right', speed: 22, floatSpeed: 4, breatheSpeed: 7, cakeSlot: true },
+        { id: 'cloud-2', src: '/images/clouds/2.png', width: 520, height: 440, top: 8, zIndex: 2, direction: 'left', speed: 28, floatSpeed: 5.5, breatheSpeed: 9, cakeSlot: true },
+        { id: 'cloud-1', src: '/images/clouds/1.png', width: 720, height: 520, top: 15, zIndex: 3, direction: 'right', speed: 40, floatSpeed: 6.5, breatheSpeed: 11, cakeSlot: true },
+        { id: 'cloud-4', src: '/images/clouds/4.webp', width: 280, height: 160, top: 10, zIndex: 0, direction: 'left', speed: 16, floatSpeed: 3.5, breatheSpeed: 6, cakeSlot: false },
+        { id: 'cloud-5', src: '/images/clouds/5.webp', width: 220, height: 125, top: 6, zIndex: 0, direction: 'right', speed: 14, floatSpeed: 4.2, breatheSpeed: 8, cakeSlot: false },
+        { id: 'cloud-6', src: '/images/clouds/6.webp', width: 320, height: 180, top: 10, zIndex: 1, direction: 'left', speed: 20, floatSpeed: 3.8, breatheSpeed: 10, cakeSlot: false },
+        { id: 'cloud-7', src: '/images/clouds/7.webp', width: 250, height: 140, top: 18, zIndex: 2, direction: 'right', speed: 18, floatSpeed: 5, breatheSpeed: 7.5, cakeSlot: false }
     ];
 
     const cakeSlotSizes = [
@@ -219,8 +216,8 @@
     h1 { color: var(--tertiary); }
     .hero {
         position: relative;
-        height: 90vh;
-        min-height: 90svh;
+        height: 75vh;
+        min-height: 75svh;
         overflow: hidden;
         width: 100%;
         background-image:
@@ -238,34 +235,77 @@
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(to bottom, transparent 60%, var(--background) 95%);
+        background: linear-gradient(to bottom, transparent 50%, var(--background) 90%);
         pointer-events: none;
         z-index: 10;
     }
 
-    .hero-text {
-        position: relative;
-        z-index: 11;
+    .scroll-hint {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 12;
         display: flex;
         flex-direction: column;
         align-items: center;
-        text-align: center;
+        gap: 0.3rem;
+        color: var(--tertiary);
+        font-size: 0.85rem;
+        opacity: 0.7;
+        animation: scrollFade 3s ease-in-out infinite;
+        pointer-events: none;
+    }
+    .scroll-hint span {
+        display: block;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-right: 2px solid var(--tertiary);
+        border-bottom: 2px solid var(--tertiary);
+        transform: rotate(45deg);
+        animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollFade {
+        0%, 100% { opacity: 0.4; }
+        50% { opacity: 0.8; }
+    }
+    @keyframes scrollBounce {
+        0%, 100% { transform: rotate(45deg) translate(0, 0); }
+        50% { transform: rotate(45deg) translate(4px, 4px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .rail { animation: none !important; }
+        .cloud { animation: none !important; }
+        .scroll-hint { animation: none !important; }
+        .scroll-hint span { animation: none !important; }
+    }
+
+    .hero-text {
+        position: absolute;
+        z-index: 11;
+        left: 6%;
+        top: 58%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
         gap: 1.5rem;
-        padding: 0 2rem;
-        max-width: 800px;
+        max-width: 500px;
         color: var(--tertiary);
     }
 
     .hero-text h1 {
-        font-size: clamp(3rem, 10vw, 10em);
+        font-size: clamp(2.5rem, 6vw, 5em);
         line-height: 1.1;
         letter-spacing: 0.04em;
         text-shadow: 0 2px 4px rgba(0,0,0,0.15), 0 4px 12px rgba(0,0,0,0.1);
     }
 
     .hero-text p {
-        font-size: 1.4em;
-        max-width: 600px;
+        font-size: 1.3em;
+        max-width: 440px;
         text-shadow: 0 2px 8px rgba(0,0,0,0.3);
         line-height: 1.4;
     }
@@ -364,7 +404,14 @@
     }
 
     @media (max-width: 800px), (hover: none), (pointer: coarse) {
-        .hero-text { text-align: center; }
+        .hero-text {
+            left: 50%;
+            transform: translate(-50%, -50%);
+            align-items: center;
+            text-align: center;
+            max-width: 90%;
+        }
+        .hero-text h1 { font-size: clamp(2rem, 10vw, 3.5em); }
         .hero-text :global(.cta) { min-width: 100%; }
         .cloudy-cake { display: none; }
         .info { display: none; }

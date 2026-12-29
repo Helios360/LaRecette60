@@ -130,11 +130,11 @@
 </svelte:head>
 
 <header>
-    <a href="/"><img src="/images/larecette.webp" height="130" width="130" alt="La Recette - pâtisserie artisanale" decoding="async"></a>
+    <a href="/"><img src="/images/larecette.webp" height="110" width="110" alt="La Recette - pâtisserie artisanale" decoding="async"></a>
     <nav class="desktop-nav">
-        <a href="/events" class:active={isActive('/events')} aria-current={isActive('/events') ? 'page' : undefined}>Evenements</a>
-        <a href="/articles" class:active={isActive('/articles')} aria-current={isActive('/articles') ? 'page' : undefined}>Articles</a>
-        <a href="/about" class:active={isActive('/about')} aria-current={isActive('/about') ? 'page' : undefined}>A propos</a>
+        <a href="/events" class:active={isActive('/events')} aria-current={isActive('/events') ? 'page' : undefined}>Événements</a>
+        <a href="/articles" class:active={isActive('/articles')} aria-current={isActive('/articles') ? 'page' : undefined}>Nos gâteaux</a>
+        <a href="/about" class:active={isActive('/about')} aria-current={isActive('/about') ? 'page' : undefined}>À propos</a>
         {#if data?.isAdmin}
             <a href="/admin" class:active={isActive('/admin')} aria-current={isActive('/admin') ? 'page' : undefined}>Admin</a>
         {/if}
@@ -153,10 +153,10 @@
         <span></span><span></span><span></span>
     </button>
     <nav class="burger-menu" class:open={menuOpen} id="burger-menu">
-        <a href="/events" class:active={isActive('/events')} aria-current={isActive('/events') ? 'page' : undefined}>Evenements</a>
-        <a href="/articles" class:active={isActive('/articles')} aria-current={isActive('/articles') ? 'page' : undefined}>Commander</a>
+        <a href="/events" class:active={isActive('/events')} aria-current={isActive('/events') ? 'page' : undefined}>Événements</a>
+        <a href="/articles" class:active={isActive('/articles')} aria-current={isActive('/articles') ? 'page' : undefined}>Nos gâteaux</a>
         <a href="/account" class:active={isActive('/account')} aria-current={isActive('/account') ? 'page' : undefined}>Mon compte</a>
-        <a href="/about" class:active={isActive('/about')} aria-current={isActive('/about') ? 'page' : undefined}>A propos</a>
+        <a href="/about" class:active={isActive('/about')} aria-current={isActive('/about') ? 'page' : undefined}>À propos</a>
         <a href="/cart" class:active={isActive('/cart')} aria-current={isActive('/cart') ? 'page' : undefined}>Panier</a>
         {#if data?.isAdmin}
             <a href="/admin" class:active={isActive('/admin')} aria-current={isActive('/admin') ? 'page' : undefined}>Admin</a>
@@ -171,7 +171,7 @@
 <footer>
     <img src="/images/larecette.webp" width="120" height="120" alt="La Recette" loading="lazy" decoding="async">
     <div class="socials">
-        <h3>Reseaux sociaux</h3><br>
+        <h3>Réseaux sociaux</h3><br>
         <div class="social-footer">
             <a href="https://www.facebook.com/larecette60/" aria-label="Facebook LaRecette60">
             <svg width="50" height="50" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" fill="var(--text)">

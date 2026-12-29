@@ -19,10 +19,14 @@ export const load: PageServerLoad = async ({cookies, locals}) => {
     }));
     const cart = await resolveCart(cookies, user);
     const [optionRows] = await db.query(
-        `SELECT * FROM article_options WHERE article_id IS NULL ORDER BY sort_order, id`
+        `SELECT * FROM article_options ORDER BY category_id, sort_order, id`
     );
-    const portionOptions = (optionRows as any[]).filter((o: any) => o.option_type === 'portion');
-    return { articles, categories, cart, portionOptions };
+    const optionsByCategory: Record<number, any[]> = {};
+    for (const row of (optionRows as any[])) {
+        if (!optionsByCategory[row.category_id]) optionsByCategory[row.category_id] = [];
+        optionsByCategory[row.category_id].push(row);
+    }
+    return { articles, categories, cart, optionsByCategory };
 };
 
 export const actions: Actions = {

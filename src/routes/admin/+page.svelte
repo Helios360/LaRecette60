@@ -87,7 +87,7 @@
     font-size: 2.2rem;
     color: var(--headers);
 }
-.stat .label { font-family: "Visibility", serif; font-size: 0.95rem; }
+.stat .label { font-family: "Visibility", serif; font-size: 0.95rem; color: #2c2118; }
 .upcoming { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .upcoming li {
     padding: 0;

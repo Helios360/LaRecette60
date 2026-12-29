@@ -229,19 +229,18 @@ INSERT INTO articles (category_id, slug, title, subtitle, cover_image_key, price
  16.00,
  '<p>Composé à la demande selon vos goûts et le nombre de convives.</p>');
 
--- Global portion options (available for all articles)
-INSERT INTO article_options (article_id, option_type, label, price_modifier, sort_order, required) VALUES
-(NULL, 'portion', '2 parts', 0, 1, 0),
-(NULL, 'portion', '4 parts', 0, 2, 0),
-(NULL, 'portion', '5 parts', 0, 3, 0),
-(NULL, 'portion', '6 parts', 0, 4, 0),
-(NULL, 'portion', '8 parts', 0, 5, 0),
-(NULL, 'portion', '10 parts', 0, 6, 0),
-(NULL, 'portion', '12 parts', 0, 7, 0),
-(NULL, 'portion', '15 parts', 0, 8, 0),
-(NULL, 'portion', '20 parts', 0, 9, 0),
-(NULL, 'portion', '25 parts', 0, 10, 0),
-(NULL, 'portion', '30 parts', 0, 11, 0),
-(NULL, 'portion', '50 parts', 0, 12, 0),
-(NULL, 'portion', '80 parts', 0, 13, 0),
-(NULL, 'portion', '100 parts', 0, 14, 0);
+-- Portion options per category (each category gets the same portion options)
+INSERT INTO article_options (category_id, option_type, label, price_modifier, sort_order, required)
+SELECT c.id, 'portion', '2 parts', 0, 1, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '4 parts', 0, 2, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '6 parts', 0, 3, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '8 parts', 0, 4, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '10 parts', 0, 5, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '12 parts', 0, 6, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '15 parts', 0, 7, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '20 parts', 0, 8, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '25 parts', 0, 9, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '30 parts', 0, 10, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '50 parts', 0, 11, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '80 parts', 0, 12, 0 FROM categories c
+UNION ALL SELECT c.id, 'portion', '100 parts', 0, 13, 0 FROM categories c;

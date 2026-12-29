@@ -101,7 +101,7 @@
                 img={article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/cakes/${article.slug}.webp`}
                 title={article.title}
                 subtitle={article.subtitle}
-                options={data.portionOptions}
+                options={data.optionsByCategory[article.category_id]?.filter((o: any) => o.option_type === 'portion') ?? []}
                 seemore={article.slug}
             />
             {/each}
@@ -121,6 +121,9 @@
     gap: 2rem;
     justify-content: flex-start;
 }
+.contain-cards > :nth-child(3n+1) { --card-bg: var(--surface); }
+.contain-cards > :nth-child(3n+2) { --card-bg: var(--headers); --card-text: var(--tertiary); }
+.contain-cards > :nth-child(3n+3) { --card-bg: var(--tertiary); --card-text: #2c2118; }
 aside {
     z-index: 5;
     min-width: 250px;

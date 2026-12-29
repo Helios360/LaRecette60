@@ -218,11 +218,11 @@ export async function deleteCategory(id: number) {
     await db.query(`DELETE FROM categories WHERE id = ?`, [id]);
 }
 
-// --- Article options (customization) ---
+// --- Category options (customization) ---
 
-export type ArticleOption = {
+export type CategoryOption = {
     id: number;
-    article_id: number;
+    category_id: number;
     option_type: string;
     label: string;
     price_modifier: number;
@@ -230,16 +230,16 @@ export type ArticleOption = {
     required: boolean;
 };
 
-export async function listArticleOptions(articleId: number): Promise<ArticleOption[]> {
+export async function listCategoryOptions(categoryId: number): Promise<CategoryOption[]> {
     const [rows] = await db.query(
-        `SELECT * FROM article_options WHERE article_id = ? ORDER BY sort_order, id`,
-        [articleId]
+        `SELECT * FROM article_options WHERE category_id = ? ORDER BY sort_order, id`,
+        [categoryId]
     );
-    return rows as ArticleOption[];
+    return rows as CategoryOption[];
 }
 
-export async function createArticleOption(fields: {
-    article_id: number;
+export async function createCategoryOption(fields: {
+    category_id: number;
     option_type: string;
     label: string;
     price_modifier?: number;
@@ -247,31 +247,12 @@ export async function createArticleOption(fields: {
     required?: boolean;
 }) {
     await db.query(
-        `INSERT INTO article_options (article_id, option_type, label, price_modifier, sort_order, required)
+        `INSERT INTO article_options (category_id, option_type, label, price_modifier, sort_order, required)
          VALUES (?, ?, ?, ?, ?, ?)`,
-        [fields.article_id, fields.option_type, fields.label, fields.price_modifier ?? 0, fields.sort_order ?? 0, fields.required ?? false]
+        [fields.category_id, fields.option_type, fields.label, fields.price_modifier ?? 0, fields.sort_order ?? 0, fields.required ?? false]
     );
 }
 
-export async function updateArticleOption(id: number, fields: {
-    option_type?: string;
-    label?: string;
-    price_modifier?: number;
-    sort_order?: number;
-    required?: boolean;
-}) {
-    const sets: string[] = [];
-    const params: any[] = [];
-    for (const [k, v] of Object.entries(fields)) {
-        if (v === undefined) continue;
-        sets.push(`${k} = ?`);
-        params.push(v);
-    }
-    if (!sets.length) return;
-    params.push(id);
-    await db.query(`UPDATE article_options SET ${sets.join(", ")} WHERE id = ?`, params);
-}
-
-export async function deleteArticleOption(id: number) {
+export async function deleteCategoryOption(id: number) {
     await db.query(`DELETE FROM article_options WHERE id = ?`, [id]);
 }

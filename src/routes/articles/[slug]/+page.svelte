@@ -55,7 +55,7 @@
         <div class="detail-body">
             <h2 class="section-title">{article.title}</h2>
             <h3>{article.subtitle}</h3>
-            <p class="meta"><strong>Tailles disponibles :</strong> {rations.join(', ')} parts</p>
+            <p class="meta"><strong>Tailles disponibles :</strong> {rations.join(', ')}</p>
             <p class="meta"><strong>Prix :</strong> {article.price} € / part</p>
 
             {#if data.options.length}

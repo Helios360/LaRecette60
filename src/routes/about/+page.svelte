@@ -14,7 +14,7 @@
 </svelte:head>
 
 <Hero
-    title="A propos de La Recette"
+    title="À propos de La Recette"
     subtitle="Une pâtisserie artisanale au cœur de l'Oise"
     background="/images/Boutique.webp"
 />
