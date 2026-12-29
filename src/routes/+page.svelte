@@ -56,16 +56,6 @@
     articles={data.articles as { id: number; slug: string; title: string; category_id: number }[]}
     />
 <div class="page-content home">
-    <section class="about card split-content">
-        <h2 class="section-title">A propos .</h2>
-        <span>
-            <p>À La Recette, chaque pâtisserie est faite avec passion et souci du détail.</p>
-            <p>J'accorde une attention particulière aux décors faits main, la partie la plus créative et joyeuse de mon travail.</p>
-            <p>Je choisis des ingrédients de qualité, adaptables à vos envies, pour vous garantir des saveurs qui vous ressemblent.</p>
-            <p>Toujours à l'écoute, je prends le temps de comprendre vos demandes afin de créer des douceurs uniques, pour vos occasions spéciales ou simplement pour le plaisir.</p>
-        </span>
-    </section>
-
     <section class="gallery-section">
         <h2 class="section-title gallery-title">Decouvrez la carte .</h2>
         <p class="gallery-subtitle"></p>
@@ -92,48 +82,6 @@
         </div>
     </section>
 
-    <section class="values">
-        <h2 class="section-title values-title">L'esprit La Recette .</h2>
-        <div class="values-grid">
-            <div class="value card">
-                <div class="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2 9.5 8.5 2 9l5.5 5L6 22l6-3.5L18 22l-1.5-8L22 9l-7.5-.5z"/>
-                    </svg>
-                </div>
-                <h3>Faits main</h3>
-                <p>Décors modelés à la main, sur mesure pour votre thème et vos couleurs.</p>
-            </div>
-            <div class="value card">
-                <div class="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 2v6"/><path d="M5 8h14l-1.5 12h-11z"/><path d="M9 12v4M12 12v4M15 12v4"/>
-                    </svg>
-                </div>
-                <h3>Artisanal</h3>
-                <p>Tout est préparé dans l'atelier de Canny-sur-Matz, en petites quantités.</p>
-            </div>
-            <div class="value card">
-                <div class="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"/><path d="M8 12c2 4 6 4 8 0"/><circle cx="9" cy="9.5" r="0.6" fill="currentColor"/><circle cx="15" cy="9.5" r="0.6" fill="currentColor"/>
-                    </svg>
-                </div>
-                <h3>Sur mesure</h3>
-                <p>Saveurs, tailles et décors adaptés à vos envies et à votre événement.</p>
-            </div>
-            <div class="value card">
-                <div class="value-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 21s-7-4.35-7-10a4 4 0 0 1 7-2.65A4 4 0 0 1 19 11c0 5.65-7 10-7 10z"/>
-                    </svg>
-                </div>
-                <h3>Avec passion</h3>
-                <p>Une attention particulière portée à chaque gourmandise, du choix des produits à la finition.</p>
-            </div>
-        </div>
-    </section>
-
     <section class="events-teaser card">
         <div class="events-content">
             <h2 class="section-title">Mariages & Baptemes</h2>
@@ -155,13 +103,6 @@
 <style>
 .home { gap: 4rem; }
 .home > section { width: 100%; max-width: 1400px; }
-
-.about {
-    background-color: var(--surface);
-    color: var(--text);
-    border-radius: var(--smaller-radius);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
-}
 
 .gallery-section {
     display: flex;
@@ -221,37 +162,6 @@
     background: rgba(0, 0, 0, 0.08);
 }
 
-.values { width: 100%; }
-.values-title {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-.values-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1.5rem;
-}
-.value {
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.7rem;
-    transition: transform 0.3s ease;
-}
-.value:hover { transform: translateY(-4px); }
-.value-icon {
-    width: 56px;
-    height: 56px;
-    color: var(--headers);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-.value-icon svg { width: 100%; height: 100%; }
-.value p { line-height: 1.5;}
-
 .events-teaser {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -295,7 +205,6 @@
 }
 
 @media (max-width: 1000px) {
-    .values-grid { grid-template-columns: repeat(2, 1fr); }
     .events-teaser { grid-template-columns: 1fr; }
     .events-image { min-height: 220px; }
 }
@@ -309,11 +218,5 @@
         aspect-ratio: 16 / 10;
     }
     .events-content { padding: 1.8rem 1.5rem; }
-}
-@media (max-width: 600px) {
-    .values-grid { grid-template-columns: 1fr; }
-}
-@media (hover: none), (pointer: coarse) {
-    .menu-gallery > a::after { opacity: 1; }
 }
 </style>
