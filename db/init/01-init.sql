@@ -53,10 +53,12 @@ CREATE TABLE verification (
     updatedAt  TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     INDEX verification_identifier_idx (identifier)
 );
+
 CREATE TABLE categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(150) NOT NULL UNIQUE
 );
+
 CREATE TABLE articles (
     id INT AUTO_INCREMENT PRIMARY KEY,
     category_id INT,
@@ -70,6 +72,26 @@ CREATE TABLE articles (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     CONSTRAINT category_fk FOREIGN KEY (category_id) REFERENCES categories(id)
 );
+
+CREATE TABLE option_types (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    label VARCHAR(100) NOT NULL,
+    sort_order INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE article_options (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    category_id INT NOT NULL,
+    option_type_id INT NOT NULL,
+    label VARCHAR(200) NOT NULL,
+    price_modifier DECIMAL(10,2) NOT NULL DEFAULT 0,
+    sort_order INT NOT NULL DEFAULT 0,
+    required BOOLEAN NOT NULL DEFAULT FALSE,
+    CONSTRAINT fk_option_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE,
+    CONSTRAINT fk_option_type FOREIGN KEY (option_type_id) REFERENCES option_types(id) ON DELETE RESTRICT
+);
+
 CREATE TABLE carts (
     id VARCHAR(36) PRIMARY KEY,
     user_id VARCHAR(36) NULL,
@@ -81,6 +103,7 @@ CREATE TABLE carts (
     delivery_date DATETIME NULL,
     CONSTRAINT user_id_fk FOREIGN KEY (user_id) REFERENCES user(id) ON DELETE SET NULL
 );
+
 CREATE TABLE cart_items (
     id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
     cart_id VARCHAR(36) NOT NULL,
@@ -91,13 +114,11 @@ CREATE TABLE cart_items (
     CONSTRAINT cart_items_cart_fk FOREIGN KEY (cart_id) REFERENCES carts(id) ON DELETE CASCADE,
     CONSTRAINT cart_items_article_fk FOREIGN KEY (article_id) REFERENCES articles(id)
 );
-CREATE TABLE article_options (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    category_id INT NOT NULL,
-    option_type VARCHAR(50) NOT NULL,
-    label VARCHAR(200) NOT NULL,
-    price_modifier DECIMAL(10,2) NOT NULL DEFAULT 0,
-    sort_order INT NOT NULL DEFAULT 0,
-    required BOOLEAN NOT NULL DEFAULT FALSE,
-    CONSTRAINT fk_option_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
+
+CREATE TABLE cart_item_options (
+    cart_item_id BIGINT NOT NULL,
+    article_option_id INT NOT NULL,
+    PRIMARY KEY (cart_item_id, article_option_id),
+    CONSTRAINT fk_cio_cart_item FOREIGN KEY (cart_item_id) REFERENCES cart_items(id) ON DELETE CASCADE,
+    CONSTRAINT fk_cio_option FOREIGN KEY (article_option_id) REFERENCES article_options(id)
 );

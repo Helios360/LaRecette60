@@ -229,18 +229,22 @@ INSERT INTO articles (category_id, slug, title, subtitle, cover_image_key, price
  16.00,
  '<p>Composé à la demande selon vos goûts et le nombre de convives.</p>');
 
+-- Option types (properties)
+INSERT INTO option_types (name, label, sort_order) VALUES
+('portion', 'Portion', 1);
+
 -- Portion options per category (each category gets the same portion options)
-INSERT INTO article_options (category_id, option_type, label, price_modifier, sort_order, required)
-SELECT c.id, 'portion', '2 parts', 0, 1, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '4 parts', 0, 2, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '6 parts', 0, 3, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '8 parts', 0, 4, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '10 parts', 0, 5, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '12 parts', 0, 6, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '15 parts', 0, 7, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '20 parts', 0, 8, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '25 parts', 0, 9, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '30 parts', 0, 10, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '50 parts', 0, 11, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '80 parts', 0, 12, 0 FROM categories c
-UNION ALL SELECT c.id, 'portion', '100 parts', 0, 13, 0 FROM categories c;
+INSERT INTO article_options (category_id, option_type_id, label, price_modifier, sort_order, required)
+SELECT c.id, ot.id, '2 parts', 0, 1, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '4 parts', 0, 2, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '6 parts', 0, 3, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '8 parts', 0, 4, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '10 parts', 0, 5, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '12 parts', 0, 6, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '15 parts', 0, 7, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '20 parts', 0, 8, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '25 parts', 0, 9, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '30 parts', 0, 10, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '50 parts', 0, 11, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '80 parts', 0, 12, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion'
+UNION ALL SELECT c.id, ot.id, '100 parts', 0, 13, 0 FROM categories c CROSS JOIN option_types ot WHERE ot.name = 'portion';
