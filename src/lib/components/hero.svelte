@@ -51,44 +51,40 @@
         };
     }
 
-    // Base cloud config — cake slots get filled from DB articles
-    interface BaseCloud {
-        id: string; src: string; width: number; height: number; top: number;
-        zIndex: number; direction: 'right' | 'left'; speed: number;
-        floatSpeed: number; breatheSpeed: number; cakeSlot: boolean;
-    }
-    const baseClouds: BaseCloud[] = [
-        { id: 'cloud-3', src: '/images/clouds/3.png', width: 400, height: 240, top: 12, zIndex: 1, direction: 'right', speed: 22, floatSpeed: 4, breatheSpeed: 7, cakeSlot: true },
-        { id: 'cloud-2', src: '/images/clouds/2.png', width: 520, height: 440, top: 8, zIndex: 2, direction: 'left', speed: 28, floatSpeed: 5.5, breatheSpeed: 9, cakeSlot: true },
-        { id: 'cloud-1', src: '/images/clouds/1.png', width: 720, height: 520, top: 15, zIndex: 3, direction: 'right', speed: 40, floatSpeed: 6.5, breatheSpeed: 11, cakeSlot: true },
-        { id: 'cloud-4', src: '/images/clouds/4.webp', width: 280, height: 160, top: 10, zIndex: 0, direction: 'left', speed: 16, floatSpeed: 3.5, breatheSpeed: 6, cakeSlot: false },
-        { id: 'cloud-5', src: '/images/clouds/5.webp', width: 220, height: 125, top: 6, zIndex: 0, direction: 'right', speed: 14, floatSpeed: 4.2, breatheSpeed: 8, cakeSlot: false },
-        { id: 'cloud-6', src: '/images/clouds/6.webp', width: 320, height: 180, top: 10, zIndex: 1, direction: 'left', speed: 20, floatSpeed: 3.8, breatheSpeed: 10, cakeSlot: false },
-        { id: 'cloud-7', src: '/images/clouds/7.webp', width: 250, height: 140, top: 18, zIndex: 2, direction: 'right', speed: 18, floatSpeed: 5, breatheSpeed: 7.5, cakeSlot: false }
+    // All clouds get a random article from the DB
+    const cloudConfigs = [
+        { id: 'cloud-3', src: '/images/clouds/3.png', width: 400, height: 240, top: 12, zIndex: 1, direction: 'right', speed: 22, floatSpeed: 4, breatheSpeed: 7 },
+        { id: 'cloud-2', src: '/images/clouds/2.png', width: 500, height: 410, top: 8, zIndex: 2, direction: 'left', speed: 28, floatSpeed: 5.5, breatheSpeed: 9 },
+        { id: 'cloud-1', src: '/images/clouds/1.png', width: 520, height: 420, top: 15, zIndex: 3, direction: 'right', speed: 40, floatSpeed: 6.5, breatheSpeed: 11 },
+        { id: 'cloud-4', src: '/images/clouds/4.webp', width: 280, height: 160, top: 10, zIndex: 0, direction: 'left', speed: 16, floatSpeed: 3.5, breatheSpeed: 6 },
+        { id: 'cloud-5', src: '/images/clouds/5.webp', width: 220, height: 125, top: 6, zIndex: 0, direction: 'right', speed: 14, floatSpeed: 4.2, breatheSpeed: 8 },
+        { id: 'cloud-6', src: '/images/clouds/6.webp', width: 320, height: 180, top: 10, zIndex: 1, direction: 'left', speed: 20, floatSpeed: 3.8, breatheSpeed: 10 },
+        { id: 'cloud-7', src: '/images/clouds/7.webp', width: 250, height: 140, top: 18, zIndex: 2, direction: 'right', speed: 18, floatSpeed: 5, breatheSpeed: 7.5 }
     ];
 
     const cakeSlotSizes = [
         { width: 180, bottom: 30 },
         { width: 250, bottom: 30 },
-        { width: 300, bottom: 30 }
+        { width: 300, bottom: 30 },
+        { width: 140, bottom: 30 },
+        { width: 120, bottom: 30 },
+        { width: 160, bottom: 30 },
+        { width: 130, bottom: 30 }
     ];
 
-    // Pick up to 3 articles for the cake clouds
+    // Fill all clouds with random articles from the DB
     let clouds = $derived.by(() => {
-        let articleIdx = 0;
-        return baseClouds.map((base) => {
-            const { cakeSlot, ...rest } = base;
-            if (!cakeSlot) return rest as Cloud;
-            const article = localArticles[articleIdx];
-            articleIdx++;
-            if (!article) return rest as Cloud;
-            const size = cakeSlotSizes[articleIdx - 1] ?? cakeSlotSizes[0];
+        const shuffled = [...localArticles].sort(() => Math.random() - 0.5);
+        return cloudConfigs.map((base, i) => {
+            const article = shuffled[i];
+            if (!article) return { ...base } as Cloud;
+            const size = cakeSlotSizes[i] ?? cakeSlotSizes[0];
             return {
-                ...rest,
+                ...base,
                 title: stripAccents(article.title),
                 excerpt: article.slug,
                 cake: { src: `/images/cakes/${article.slug}.webp`, width: size.width, bottom: size.bottom }
-            } satisfies Cloud;
+            };
         });
     });
 
@@ -221,7 +217,7 @@
         overflow: hidden;
         width: 100%;
         background-image:
-            linear-gradient(rgba(245, 183, 161, 0.6), rgba(245, 183, 161, 0.4)),
+            linear-gradient(rgba(245, 185, 163, 0.655), rgba(245, 183, 161, 0.4)),
             var(--hero-bg);
         background-size: cover;
         background-position: 50%;
@@ -409,10 +405,11 @@
             transform: translate(-50%, -50%);
             align-items: center;
             text-align: center;
-            max-width: 90%;
+            max-width: 95%;
+            width: 90%;
         }
-        .hero-text h1 { font-size: clamp(2rem, 10vw, 3.5em); }
-        .hero-text :global(.cta) { min-width: 100%; }
+        .hero-text h1 { font-size: clamp(2.8rem, 12vw, 4.5em); }
+        .hero-text :global(.cta) { min-width: auto; padding: 0.6rem 1.4rem; font-size: 1rem; }
         .cloudy-cake { display: none; }
         .info { display: none; }
     }
