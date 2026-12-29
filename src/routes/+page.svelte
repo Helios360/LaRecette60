@@ -108,10 +108,10 @@
 .gallery-section {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 0.5rem;
+    align-items: flex-start;
+    gap: 1.5rem;
 }
-.gallery-title { text-align: center; }
+.gallery-title { text-align: left; font-size: 3.8em; }
 
 .menu-gallery {
     width: 100%;
@@ -154,11 +154,11 @@
 }
 .card-image-wrap > .slide.active { opacity: 1; }
 .category-label {
-    padding: 0.9rem 1rem 1rem;
+    padding: 1rem 1.2rem 1.2rem;
     color: var(--card-label, var(--tertiary));
     font-family: "Artistic", serif;
-    font-size: 1.4rem;
-    text-align: center;
+    font-size: 1.8rem;
+    text-align: left;
     pointer-events: none;
 }
 .slide-placeholder {
