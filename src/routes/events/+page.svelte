@@ -5,6 +5,12 @@
 <svelte:head>
     <title>Mariages & Baptêmes | La Recette - Pâtisserie artisanale</title>
     <meta name="description" content="Pièces montées, wedding cakes, gâteaux de baptême et buffets sucrés sur mesure dans l'Oise. La Recette donne à vos grands événements une touche gourmande et personnalisée.">
+    <meta property="og:title" content="Mariages & Baptêmes | La Recette">
+    <meta property="og:description" content="Pièces montées, wedding cakes, gâteaux de baptême et buffets sucrés sur mesure dans l'Oise. La Recette donne à vos grands événements une touche gourmande et personnalisée.">
+    <meta property="og:image" content="https://www.larecette60.com/images/macaron-tower.webp">
+    <meta name="twitter:title" content="Mariages & Baptêmes | La Recette">
+    <meta name="twitter:description" content="Pièces montées, wedding cakes, gâteaux de baptême et buffets sucrés sur mesure dans l'Oise.">
+    <meta name="twitter:image" content="https://www.larecette60.com/images/macaron-tower.webp">
 </svelte:head>
 
 <Hero
@@ -155,7 +161,7 @@
     font-family: "Visibility", serif;
     font-size: 1.05rem;
     line-height: 1.4;
-    color: var(--secondary);
+    color: var(--text);
 }
 .feature-list li::before {
     content: "✦";

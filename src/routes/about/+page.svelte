@@ -5,12 +5,18 @@
 <svelte:head>
     <title>À propos | La Recette - Pâtisserie artisanale dans l'Oise</title>
     <meta name="description" content="Découvrez La Recette : pâtisserie artisanale à Canny-sur-Matz. Tarifs, contact, horaires, services traiteur et décors faits main pour vos événements.">
+    <meta property="og:title" content="À propos | La Recette - Pâtisserie artisanale dans l'Oise">
+    <meta property="og:description" content="Découvrez La Recette : pâtisserie artisanale à Canny-sur-Matz. Tarifs, contact, horaires, services traiteur et décors faits main.">
+    <meta property="og:image" content="https://www.larecette60.com/images/Boutique.webp">
+    <meta name="twitter:title" content="À propos | La Recette - Pâtisserie artisanale dans l'Oise">
+    <meta name="twitter:description" content="Découvrez La Recette : pâtisserie artisanale à Canny-sur-Matz. Tarifs, contact, horaires, services traiteur et décors faits main.">
+    <meta name="twitter:image" content="https://www.larecette60.com/images/Boutique.webp">
 </svelte:head>
 
 <Hero
     title="A propos de La Recette"
     subtitle="Une pâtisserie artisanale au cœur de l'Oise"
-    background="/images/Boutique.png"
+    background="/images/Boutique.webp"
 />
 
 <div class="page-content about-page">
@@ -153,7 +159,7 @@
 .map-link {
     margin-top: 1rem;
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--text);
     font-weight: 600;
     align-self: flex-start;
 }
@@ -211,7 +217,7 @@
 .tarif-item .price {
     font-family: "Artistic", serif;
     font-size: 1.5rem;
-    color: var(--secondary);
+    color: var(--text);
 }
 .tarif-item .detail {
     font-size: 0.95rem;

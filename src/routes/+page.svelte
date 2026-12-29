@@ -52,7 +52,8 @@
     subtitle="Bienvenue dans un monde de douceur et de gourmandises"
     cta="Commander"
     link="articles"
-    background="/images/Boutique.png"
+    background="/images/cloud-background.webp"
+    articles={data.articles as { id: number; slug: string; title: string; category_id: number }[]}
     />
 <div class="page-content home">
     <section class="about card split-content">
@@ -76,7 +77,7 @@
                     {:else}
                         {#each item.articles as article, i (article.id)}
                             <img
-                                src="/images/{article.slug}.webp"
+                                src="/images/cakes/{article.slug}.webp"
                                 alt={article.title}
                                 class="slide"
                                 class:active={activeIndices[idx] === i}
@@ -155,9 +156,10 @@
 .home > section { width: 100%; max-width: 1400px; }
 
 .about {
-    background-color: var(--primary);
-    color: var(--secondary);
+    background-color: var(--surface);
+    color: var(--text);
     border-radius: var(--smaller-radius);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 
 .gallery-section {
@@ -254,8 +256,7 @@
     justify-content: center;
 }
 .value-icon svg { width: 100%; height: 100%; }
-.value h3 { font-size: 1.4rem; }
-.value p { line-height: 1.5; font-size: 0.98rem; }
+.value p { line-height: 1.5;}
 
 .events-teaser {
     display: grid;

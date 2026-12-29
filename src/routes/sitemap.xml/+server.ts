@@ -3,6 +3,10 @@ import type { RequestHandler } from './$types';
 
 const SITE_URL = 'https://www.larecette60.com';
 
+function fmtDate(date: Date): string {
+    return date.toISOString().slice(0, 10);
+}
+
 const STATIC_PATHS: Array<{ loc: string; changefreq: string; priority: string }> = [
     { loc: '/', changefreq: 'weekly', priority: '1.0' },
     { loc: '/articles', changefreq: 'weekly', priority: '0.9' },
@@ -35,12 +39,14 @@ export const GET: RequestHandler = async () => {
         ...STATIC_PATHS.map((p) => ({
             loc: `${SITE_URL}${p.loc}`,
             changefreq: p.changefreq,
-            priority: p.priority
+            priority: p.priority,
+            lastmod: fmtDate(new Date())
         })),
         ...articles.map((a) => ({
             loc: `${SITE_URL}/articles/${escapeXml(a.slug)}`,
             changefreq: 'monthly',
-            priority: '0.8'
+            priority: '0.8',
+            lastmod: fmtDate(new Date())
         }))
     ];
 
@@ -52,6 +58,7 @@ export const GET: RequestHandler = async () => {
                 (u) =>
                     `  <url>\n` +
                     `    <loc>${u.loc}</loc>\n` +
+                    `    <lastmod>${u.lastmod}</lastmod>\n` +
                     `    <changefreq>${u.changefreq}</changefreq>\n` +
                     `    <priority>${u.priority}</priority>\n` +
                     `  </url>`

@@ -4,6 +4,7 @@
     let data = $props();
 </script>
 <svelte:head>
-    <title>{page.status} - Error</title>
+    <title>{page.status} — La Recette</title>
+    <meta name="robots" content="noindex">
 </svelte:head>
-<Hero title={page.status} subtitle={page.error?.message}/>
+<Hero title={String(page.status)} subtitle={page.error?.message ?? ''}/>

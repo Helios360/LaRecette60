@@ -29,6 +29,10 @@
     <meta name="description" content="Découvrez et commandez nos pâtisseries artisanales : number cakes, gâteaux à thèmes, petits fours sucrés et salés, fait main dans l'Oise.">
     <meta property="og:title" content="Nos pâtisseries | La Recette">
     <meta property="og:description" content="Découvrez et commandez nos pâtisseries artisanales : number cakes, gâteaux à thèmes, petits fours sucrés et salés.">
+    <meta property="og:image" content="https://www.larecette60.com/images/boutique-irl.webp">
+    <meta name="twitter:title" content="Nos pâtisseries | La Recette">
+    <meta name="twitter:description" content="Découvrez et commandez nos pâtisseries artisanales : number cakes, gâteaux à thèmes, petits fours sucrés et salés.">
+    <meta name="twitter:image" content="https://www.larecette60.com/images/boutique-irl.webp">
 </svelte:head>
 
 <Hero
@@ -83,7 +87,7 @@
                     {/each}
                 {/if}
             </div>
-            <br><a class="order-link" href="/cart">Commander</a>
+            <br><a class="cta" href="/cart">Commander</a>
         </div>
 
     </aside>
@@ -94,7 +98,7 @@
             {#each filteredArticles as article (article.id)}
             <Card
                 itemId={article.id}
-                img={article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/${article.slug}.webp`}
+                img={article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/cakes/${article.slug}.webp`}
                 title={article.title}
                 subtitle={article.subtitle}
                 ration={article.slices.match(/\d+/g)?.map(Number) || []}
@@ -123,10 +127,11 @@ aside {
     padding: 1rem;
     border-radius: 14px;
     overflow: hidden;
-    background-color: var(--primary);
+    background-color: var(--surface);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 .search,
 .cart > div {
@@ -138,7 +143,7 @@ aside {
 .cart-item {
     width: 100%;
     padding: 0.5rem;
-    border: solid 2px var(--secondary);
+    border: solid 2px var(--text);
     border-radius: var(--smaller-radius);
     display: flex;
     flex-direction: column;
@@ -154,18 +159,7 @@ aside {
     justify-content: center;
 }
 form { width: 100%; }
-.order-link {
-    display: block;
-    text-align: center;
-    font-weight: 600;
-    padding: 0.6rem 1rem;
-    border: 2px solid var(--secondary);
-    background-color: var(--secondary);
-    color: var(--primary);
-    border-radius: var(--smaller-radius);
-    transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-.order-link:hover { background-color: var(--primary); color: var(--secondary); }
+.cart .cta { display: block; width: 100%; }
 @media (max-width:614px){
     .page-content{
         flex-direction: column;

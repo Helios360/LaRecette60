@@ -11,7 +11,7 @@
 
     const SITE_URL = 'https://www.larecette60.com';
     let imageUrl = $derived(
-        `${SITE_URL}${article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/${article.slug}.webp`}`
+        `${SITE_URL}${article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/cakes/${article.slug}.webp`}`
     );
     let productSchema = $derived({
         '@context': 'https://schema.org',
@@ -51,9 +51,9 @@
 
 <div class="page-content">
     <article class="detail">
-        <img class="detail-img" src={article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/${article.slug}.webp`} alt={article.title} />
+        <img class="detail-img" src={article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/cakes/${article.slug}.webp`} alt={article.title} />
         <div class="detail-body">
-            <h1 class="section-title">{article.title}</h1>
+            <h2 class="section-title">{article.title}</h2>
             <h3>{article.subtitle}</h3>
             <p class="meta"><strong>Tailles disponibles :</strong> {article.slices}</p>
             <p class="meta"><strong>Prix :</strong> {article.price} € / part</p>
@@ -101,10 +101,11 @@
     width: 100%;
     max-width: 1200px;
     padding: 2rem;
-    background-color: var(--primary);
+    background-color: var(--surface);
     border-radius: var(--smaller-radius);
     display: flex;
     gap: 2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 .detail-img {
     width: 40%;
@@ -132,18 +133,18 @@
 .actions > * { flex: 1; }
 .back {
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--outline);
     font-size: 0.9rem;
     font-weight: 600;
     padding: 0.75rem 1rem;
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--outline);
     border-radius: var(--smaller-radius);
     display: flex;
     align-items: center;
     justify-content: center;
     transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
-.back:hover { background-color: var(--secondary); color: var(--primary); }
+.back:hover { background-color: var(--outline); color: var(--cta-text); }
 
 @media (max-width: 800px), (hover: none), (pointer: coarse) {
     .detail { flex-direction: column; padding: 1rem; }

@@ -8,4 +8,8 @@ Disallow: /cart
 Disallow: /uploads/cart-photos
 Disallow: /api/
 
+# AI/generative crawlers — additional context
+Allow: /llms.txt
+
+# Sitemaps
 Sitemap: https://www.larecette60.com/sitemap.xml
