@@ -20,11 +20,22 @@ const MIME_EXTENSIONS: Record<string, string> = {
 export const UPLOADS_ROOT = (() => {
     const configured = env.UPLOADS_DIR?.trim();
     if (configured) return isAbsolute(configured) ? configured : resolve(configured);
+    if (process.env.NODE_ENV === 'production') {
+        console.warn('[uploads] UPLOADS_DIR is not set — runtime files will be lost on redeploy. Set UPLOADS_DIR to an absolute path outside the project root.');
+    }
     return join(process.cwd(), 'uploads');
 })();
 
 export const CART_PHOTOS_ROOT = join(UPLOADS_ROOT, 'cart-photos');
 export const ARTICLE_IMAGES_ROOT = join(UPLOADS_ROOT, 'articles');
+
+// Ensure upload directories exist at startup
+mkdir(UPLOADS_ROOT, { recursive: true }).then(() =>
+    Promise.all([
+        mkdir(CART_PHOTOS_ROOT, { recursive: true }),
+        mkdir(ARTICLE_IMAGES_ROOT, { recursive: true }),
+    ])
+).catch(() => {});
 
 export function validateCartPhoto(file: File): string | null {
     if (file.size === 0) return 'Fichier vide';

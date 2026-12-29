@@ -2,13 +2,23 @@ import { db } from "$lib/server/db";
 import { fail } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from "./$types";
 import { addItemToCart, deleteItemFromCart, resolveCart } from "$lib/server/cart";
+import { stripAccents } from "$lib/utils";
 
 export const load: PageServerLoad = async ({cookies, locals}) => {
     const user = locals.user ?? null;
     const [categoriesRows] = await db.query(`SELECT * FROM categories;`);
     const [articlesRows] = await db.query(`SELECT * FROM articles;`);
+    const articles = (articlesRows as any[]).map((r: any) => ({
+        ...r,
+        title: stripAccents(r.title ?? ""),
+        subtitle: stripAccents(r.subtitle ?? ""),
+    }));
+    const categories = (categoriesRows as any[]).map((r: any) => ({
+        ...r,
+        name: stripAccents(r.name ?? ""),
+    }));
     const cart = await resolveCart(cookies, user);
-    return { articles: articlesRows, categories: categoriesRows, cart };
+    return { articles, categories, cart };
 };
 
 export const actions: Actions = {

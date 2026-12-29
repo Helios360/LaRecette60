@@ -2,6 +2,7 @@ import { db } from "$lib/server/db";
 import { error, fail } from "@sveltejs/kit";
 import type { Actions, PageServerLoad } from "./$types";
 import { addItemToCart } from "$lib/server/cart";
+import { stripAccents } from "$lib/utils";
 
 export const load: PageServerLoad = async ({ params }) => {
     const [rows] = await db.query(
@@ -10,7 +11,13 @@ export const load: PageServerLoad = async ({ params }) => {
     );
     const article = (rows as any[])[0];
     if (!article) throw error(404, "Article introuvable");
-    return { article };
+    return {
+        article: {
+            ...article,
+            title: stripAccents(article.title ?? ""),
+            subtitle: stripAccents(article.subtitle ?? ""),
+        }
+    };
 };
 
 export const actions: Actions = {

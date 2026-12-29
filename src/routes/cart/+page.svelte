@@ -102,7 +102,7 @@
                     <li class="cart-row">
                         <img
                             class="thumb"
-                            src="/images/{item.slug}.webp"
+                            src="/images/cakes/{item.slug}.webp"
                             alt={item.title ?? `Article #${item.article_id}`}
                         />
                         <div class="info">
@@ -246,7 +246,7 @@
     gap: 1rem;
     align-items: center;
     padding: 0.8rem;
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--text);
     border-radius: var(--smaller-radius);
 }
 .thumb {
@@ -259,11 +259,11 @@
 .info h3 {
     font-family: "Artistic", serif;
     font-size: 1.3rem;
-    color: var(--secondary);
+    color: var(--text);
 }
 .meta {
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--text);
     margin: 0;
 }
 .unit { opacity: 0.75; font-size: 0.9rem; }
@@ -284,7 +284,7 @@
 }
 .qty-value {
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--tertiary);
     min-width: 1.5rem;
     text-align: center;
     font-weight: 600;
@@ -297,12 +297,12 @@
 }
 .line strong {
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--tertiary);
     font-size: 1.1rem;
 }
 .remove {
     background-color: transparent;
-    color: var(--secondary);
+    color: var(--tertiary);
     border: none;
     padding: 0;
     font-size: 0.85rem;
@@ -315,10 +315,10 @@
     align-items: baseline;
     gap: 0.8rem;
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--tertiary);
     font-size: 1.2rem;
     padding-top: 0.5rem;
-    border-top: 2px solid var(--secondary);
+    border-top: 2px solid var(--tertiary);
 }
 .actions {
     display: flex;
@@ -329,16 +329,16 @@
 }
 .back {
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--tertiary);
     font-weight: 600;
     padding: 0.5rem 1rem;
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--tertiary);
     border-radius: var(--smaller-radius);
     transition: all 0.5s cubic-bezier(0.075, 0.82, 0.165, 1);
 }
-.back:hover { background-color: var(--secondary); color: var(--primary); }
-.ghost { background-color: transparent; color: var(--secondary); }
-.ghost:hover { background-color: var(--secondary); color: var(--primary); }
+.back:hover { background-color: var(--primary); color: var(--tertiary); }
+.ghost { background-color: transparent; color: var(--tertiary); border-color: var(--tertiary); }
+.ghost:hover { background-color: var(--primary); color: var(--tertiary); }
 .primary { font-size: 1.05rem; padding: 0.6rem 1.4rem; }
 .primary:disabled { opacity: 0.5; cursor: not-allowed; }
 .alert {
@@ -357,41 +357,41 @@
     flex-direction: column;
     gap: 1rem;
     padding-top: 0.5rem;
-    border-top: 2px solid var(--secondary);
+    border-top: 2px solid var(--tertiary);
 }
 .field {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--tertiary);
     font-size: 0.95rem;
 }
 .field > span { font-weight: 600; }
 .field textarea {
     padding: 0.5rem;
-    border: solid 2px var(--secondary);
+    border: solid 2px var(--tertiary);
     border-radius: var(--smaller-radius);
     background-color: transparent;
     font-family: inherit;
-    color: var(--secondary);
+    color: var(--tertiary);
     resize: vertical;
 }
 .field textarea:focus { outline: none; }
 .field input[type="datetime-local"] {
     padding: 0.5rem;
-    border: solid 2px var(--secondary);
+    border: solid 2px var(--tertiary);
     border-radius: var(--smaller-radius);
     background-color: transparent;
     font-family: inherit;
-    color: var(--secondary);
+    color: var(--tertiary);
 }
 .field input[type="datetime-local"]:focus { outline: none; }
 .field input[type="file"] {
     padding: 0.4rem;
     background-color: transparent;
-    border: dashed 2px var(--secondary);
-    color: var(--secondary);
+    border: dashed 2px var(--tertiary);
+    color: var(--tertiary);
     font-family: inherit;
     cursor: pointer;
 }
@@ -420,7 +420,7 @@
     justify-content: space-between;
     gap: 0.5rem;
     padding: 0.3rem 0.6rem;
-    border: solid 1px var(--secondary);
+    border: solid 1px var(--tertiary);
     border-radius: var(--smaller-radius);
     font-size: 0.9rem;
 }
@@ -431,7 +431,7 @@
 }
 .photo-remove {
     background-color: transparent;
-    color: var(--secondary);
+    color: var(--tertiary);
     border: none;
     padding: 0 0.3rem;
     font-size: 1.2rem;

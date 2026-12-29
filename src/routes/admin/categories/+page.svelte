@@ -113,7 +113,7 @@
 
 .categories { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .categories li {
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--text);
     border-radius: var(--smaller-radius);
     overflow: hidden;
     padding: 0;
@@ -121,7 +121,7 @@
 .row {
     width: 100%;
     background-color: transparent;
-    color: var(--secondary);
+    color: var(--text);
     border: none;
     padding: 0.7rem 1rem;
     display: flex;
@@ -132,18 +132,18 @@
     font-family: "Visibility", serif;
     border-radius: 0;
 }
-.row:hover { background-color: var(--tertiary); color: var(--secondary); }
+.row:hover { background-color: var(--background); color: var(--text); }
 .row .info { display: flex; flex-direction: column; gap: 0.2rem; }
 .row .info .meta { font-size: 0.8rem; opacity: 0.7; }
 
-.edit { padding: 1rem; border-top: 2px solid var(--secondary); background-color: var(--tertiary); }
+.edit { padding: 1rem; border-top: 2px solid var(--text); background-color: var(--background); }
 .form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-.form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--secondary); }
+.form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--text); }
 .form .wide { grid-column: 1 / -1; }
 .actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
 .delete-form { margin-top: 0.7rem; display: flex; justify-content: flex-end; }
 .danger { background-color: #a83232; border-color: #a83232; }
-.danger:hover { background-color: var(--primary); color: #a83232; border-color: #a83232; }
+.danger:hover { background-color: var(--surface); color: #a83232; border-color: #a83232; }
 @media (max-width: 800px) {
     .form { grid-template-columns: 1fr; }
 }

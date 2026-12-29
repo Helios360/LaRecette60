@@ -209,7 +209,7 @@
 .head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .head h2 { font-family: "Artistic", serif; font-size: 1.7rem; color: var(--headers); }
 .month-nav { display: flex; align-items: center; gap: 0.7rem; }
-.month-nav span { font-family: "Visibility", serif; min-width: 170px; text-align: center; color: var(--secondary); }
+.month-nav span { font-family: "Visibility", serif; min-width: 170px; text-align: center; color: var(--text); }
 .month-nav button { padding: 0.3rem 0.8rem; font-size: 1.2rem; }
 
 .alert { padding: 0.6rem 0.9rem; border-radius: var(--smaller-radius); font-family: "Visibility", serif; }
@@ -221,7 +221,7 @@
     grid-template-columns: repeat(7, 1fr);
     gap: 0.4rem;
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--text);
     font-weight: 600;
     text-align: center;
     font-size: 0.9rem;
@@ -233,7 +233,7 @@
 }
 .cell {
     min-height: 110px;
-    background-color: var(--tertiary);
+    background-color: var(--background);
     border: 2px solid transparent;
     border-radius: var(--smaller-radius);
     padding: 0.4rem;
@@ -242,7 +242,7 @@
     gap: 0.3rem;
 }
 .cell.empty { background-color: transparent; }
-.cell.today { border-color: var(--secondary); }
+.cell.today { border-color: var(--text); }
 .day { font-family: "Visibility", serif; font-size: 0.85rem; color: var(--headers); font-weight: 600; }
 .cell-orders { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.25rem; }
 .cell-orders li { padding: 0; }
@@ -266,13 +266,13 @@
 .order-chip.cancelled { background-color: #e0e0e0; color: #444; border-color: #aaa; }
 .order-chip:hover { filter: brightness(0.95); }
 
-.head-count { font-family: "Visibility", serif; color: var(--secondary); opacity: 0.8; }
+.head-count { font-family: "Visibility", serif; color: var(--text); opacity: 0.8; }
 .agenda { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.4rem; }
-.agenda li { padding: 0; border: 2px solid var(--secondary); border-radius: var(--smaller-radius); }
+.agenda li { padding: 0; border: 2px solid var(--text); border-radius: var(--smaller-radius); }
 .agenda-row {
     width: 100%;
     background-color: transparent;
-    color: var(--secondary);
+    color: var(--text);
     border: none;
     text-align: left;
     cursor: pointer;
@@ -284,7 +284,7 @@
     font-family: "Visibility", serif;
     border-radius: 0;
 }
-.agenda-row:hover { background-color: var(--tertiary); color: var(--secondary); }
+.agenda-row:hover { background-color: var(--background); color: var(--text); }
 .agenda-date { font-weight: 600; text-transform: capitalize; }
 .agenda-time { opacity: 0.85; }
 .agenda-who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -315,43 +315,44 @@
     width: min(92vw, 640px);
     max-height: 88vh;
     overflow: auto;
-    background-color: var(--primary);
+    background-color: var(--surface);
     border-radius: var(--smaller-radius);
     padding: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
 }
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .modal-head h3 { font-family: "Artistic", serif; font-size: 1.5rem; color: var(--headers); }
-.modal-section { display: flex; flex-direction: column; gap: 0.4rem; font-family: "Visibility", serif; color: var(--secondary); }
+.modal-section { display: flex; flex-direction: column; gap: 0.4rem; font-family: "Visibility", serif; color: var(--text); }
 .modal-section h4 { font-family: "Artistic", serif; font-size: 1.1rem; color: var(--headers); }
 .items { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.3rem; }
 .items li {
     display: flex;
     justify-content: space-between;
     padding: 0.4rem 0.6rem;
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--text);
     border-radius: var(--smaller-radius);
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--text);
 }
 .modal-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-.modal-form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--secondary); }
+.modal-form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--text); }
 .modal-form .wide { grid-column: 1 / -1; }
 .modal-form textarea {
     padding: 0.5rem;
-    border: solid 2px var(--secondary);
+    border: solid 2px var(--text);
     border-radius: var(--smaller-radius);
     background-color: transparent;
     font-size: 1rem;
-    color: var(--secondary);
+    color: var(--text);
     font-family: "Visibility", serif;
     resize: vertical;
 }
 .modal-form .actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
-.ghost { background-color: transparent; color: var(--secondary); }
-.ghost:hover { background-color: var(--secondary); color: var(--primary); }
+.ghost { background-color: transparent; color: var(--text); }
+.ghost:hover { background-color: var(--cta); color: var(--cta-text); }
 
 @media (max-width: 800px) {
     .cell { min-height: 80px; }

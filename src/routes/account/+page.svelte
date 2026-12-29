@@ -523,12 +523,12 @@
 .tabs button {
     flex: 1;
     background-color: transparent;
-    color: var(--secondary);
-    border: 2px solid var(--secondary);
+    color: var(--text);
+    border: 2px solid var(--text);
 }
 .tabs button.active {
-    background-color: var(--secondary);
-    color: var(--primary);
+    background-color: var(--cta);
+    color: var(--cta-text);
 }
 .form {
     display: grid;
@@ -577,9 +577,9 @@
     align-items: center;
 }
 .danger { background-color: #a83232; border-color: #a83232; }
-.danger:hover { background-color: var(--primary); color: #a83232; border-color: #a83232; }
-.ghost { background-color: transparent; color: var(--secondary); }
-.ghost:hover { background-color: var(--secondary); color: var(--primary); }
+.danger:hover { background-color: var(--surface); color: #a83232; border-color: #a83232; }
+.ghost { background-color: transparent; color: var(--text); }
+.ghost:hover { background-color: var(--cta); color: var(--cta-text); }
 .confirm {
     width: 100%;
     border: 2px solid #a83232;
@@ -597,14 +597,14 @@
     padding: 0;
 }
 .cart-list li, .history > li {
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--text);
     border-radius: var(--smaller-radius);
     padding: 0.6rem 0.9rem;
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
     font-family: "Visibility", serif;
-    color: var(--secondary);
+    color: var(--text);
 }
 .cart-list li {
     flex-direction: row;
@@ -635,11 +635,11 @@
     display: inline-block;
     padding: 0.5rem 1rem;
     border-radius: var(--smaller-radius);
-    border: 2px solid var(--secondary);
-    color: var(--secondary);
+    border: 2px solid var(--text);
+    color: var(--text);
     font-weight: 600;
 }
-.link-button:hover { background-color: var(--secondary); color: var(--primary); }
+.link-button:hover { background-color: var(--cta); color: var(--cta-text); }
 .hint { font-style: italic; opacity: 0.8; font-family: "Visibility", serif; }
 .next-to-one-another {
     display: flex;

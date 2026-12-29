@@ -1,6 +1,6 @@
 services:
   mysql:
-    image: mysql:latest
+    image: mysql:26
     container_name: larecette-mysql
     restart: unless-stopped
     environment:
@@ -12,5 +12,6 @@ services:
       - "3305:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      - ./db/init:/docker-entrypoint-initdb.d
 volumes:
   mysql_data:

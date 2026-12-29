@@ -78,7 +78,7 @@
     flex-direction: column;
     gap: 0.3rem;
     text-align: center;
-    color: var(--secondary);
+    color: var(--text);
     transition: transform 0.2s ease;
 }
 .stat:hover { transform: translateY(-2px); }
@@ -91,7 +91,7 @@
 .upcoming { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .upcoming li {
     padding: 0;
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--text);
     border-radius: var(--smaller-radius);
 }
 .upcoming a {
@@ -100,7 +100,7 @@
     gap: 0.5rem;
     align-items: center;
     padding: 0.7rem 1rem;
-    color: var(--secondary);
+    color: var(--text);
     font-family: "Visibility", serif;
 }
 .status {

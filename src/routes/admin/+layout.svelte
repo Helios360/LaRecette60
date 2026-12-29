@@ -11,7 +11,7 @@
 <Hero 
     title="La Recette Patisserie"
     subtitle="INTERFACE ADMIN"
-    background="/images/Boutique.png"
+    background="/images/Boutique.webp"
     />
 <div class="admin-shell">
     <aside class="admin-nav">
@@ -38,14 +38,15 @@
     grid-template-columns: 200px 1fr;
     gap: 2rem;
     align-items: start;
-    background-color: var(--tertiary);
+    background-color: var(--background);
 }
 .admin-nav {
     position: sticky;
     top: 110px;
-    background-color: var(--primary);
+    background-color: var(--surface);
     border-radius: var(--smaller-radius);
     padding: 1.25rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.08);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -65,16 +66,16 @@
 .admin-nav nav a {
     padding: 0.6rem 0.9rem;
     border-radius: var(--smaller-radius);
-    color: var(--secondary);
+    color: var(--text);
     font-family: "Visibility", serif;
     border: 2px solid transparent;
     width:100%;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
-.admin-nav nav a:hover { background-color: var(--tertiary); }
+.admin-nav nav a:hover { background-color: var(--background); }
 .admin-nav nav a.active {
-    background-color: var(--secondary);
-    color: var(--primary);
+    background-color: var(--cta);
+    color: var(--cta-text);
 }
 .admin-content {
     display: flex;

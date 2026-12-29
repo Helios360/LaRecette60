@@ -21,7 +21,7 @@
     function imgFor(article: any) {
         return article.cover_image_key
             ? `/uploads/${article.cover_image_key}`
-            : `/images/${article.slug}.webp`;
+            : `/images/cakes/${article.slug}.webp`;
     }
     function fmtPrice(n: any) {
         return Number(n ?? 0).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
@@ -187,7 +187,7 @@
 .alert.error { background-color: #f6d6d6; color: #6b1f1f; }
 
 .form-card {
-    background-color: var(--tertiary);
+    background-color: var(--background);
     border-radius: var(--smaller-radius);
     padding: 1rem;
     display: flex;
@@ -198,7 +198,7 @@
 
 .articles { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
 .articles li {
-    border: 2px solid var(--secondary);
+    border: 2px solid var(--text);
     border-radius: var(--smaller-radius);
     overflow: hidden;
     padding: 0;
@@ -206,7 +206,7 @@
 .row {
     width: 100%;
     background-color: transparent;
-    color: var(--secondary);
+    color: var(--text);
     border: none;
     padding: 0.6rem 1rem;
     display: grid;
@@ -218,7 +218,7 @@
     font-family: "Visibility", serif;
     border-radius: 0;
 }
-.row:hover { background-color: var(--tertiary); color: var(--secondary); }
+.row:hover { background-color: var(--background); color: var(--text); }
 .row img {
     width: 64px;
     height: 64px;
@@ -231,24 +231,24 @@
 .row .info .meta { font-size: 0.8rem; opacity: 0.7; }
 .row .slug code { font-family: monospace; font-size: 0.85rem; opacity: 0.8; }
 
-.edit { padding: 1rem; border-top: 2px solid var(--secondary); background-color: var(--tertiary); }
+.edit { padding: 1rem; border-top: 2px solid var(--text); background-color: var(--background); }
 .form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-.form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--secondary); }
+.form label { display: flex; flex-direction: column; gap: 0.3rem; font-family: "Visibility", serif; font-size: 0.9rem; color: var(--text); }
 .form .wide { grid-column: 1 / -1; }
 .form textarea {
     padding: 0.5rem;
-    border: solid 2px var(--secondary);
+    border: solid 2px var(--text);
     border-radius: var(--smaller-radius);
     background-color: transparent;
     font-size: 1rem;
-    color: var(--secondary);
+    color: var(--text);
     font-family: "Visibility", serif;
     resize: vertical;
 }
 .actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
 .delete-form { margin-top: 0.7rem; display: flex; justify-content: flex-end; }
 .danger { background-color: #a83232; border-color: #a83232; }
-.danger:hover { background-color: var(--primary); color: #a83232; border-color: #a83232; }
+.danger:hover { background-color: var(--surface); color: #a83232; border-color: #a83232; }
 .hint { font-size: 0.8rem; opacity: 0.7; }
 @media (max-width: 800px) {
     .row { grid-template-columns: 56px 1fr; }
