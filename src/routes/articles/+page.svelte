@@ -1,7 +1,7 @@
 <script lang="ts">
     import Hero from '$lib/components/hero.svelte';
     import Card from '$lib/components/card.svelte';
-    import type { PageData } from '../$types';
+    import type { PageData } from './$types';
     import { enhance } from '$app/forms';
     import { page } from '$app/state';
     let { data } : { data: PageData } = $props();
@@ -101,7 +101,7 @@
                 img={article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/cakes/${article.slug}.webp`}
                 title={article.title}
                 subtitle={article.subtitle}
-                options={data.optionsByCategory[article.category_id]?.filter((o: any) => o.option_type === 'portion') ?? []}
+                options={data.optionsByCategory[article.category_id]?.filter((o: any) => o.option_type_name === 'portion') ?? []}
                 seemore={article.slug}
             />
             {/each}
