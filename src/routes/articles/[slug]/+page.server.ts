@@ -12,7 +12,7 @@ export const load: PageServerLoad = async ({ params }) => {
     const article = (rows as any[])[0];
     if (!article) throw error(404, "Article introuvable");
     const [optionRows] = await db.query(
-        `SELECT * FROM article_options WHERE article_id = ? ORDER BY sort_order, id`,
+        `SELECT * FROM article_options WHERE article_id IS NULL OR article_id = ? ORDER BY sort_order, id`,
         [article.id]
     );
     return {

@@ -167,8 +167,8 @@
             <div
                 class={{ cloud: true, paused: hoveredId === cloud.id }}
                 style="
-                    width: min({cloud.width}px, 80vw);
-                    height: min({cloud.height}px, 50vw);
+                    width: min({cloud.width}px, 60vw);
+                    height: min({cloud.height}px, 35vw);
                     background-image: url('{cloud.src}');
                     animation:
                         cross-{cloud.direction} {cloud.speed}s linear infinite,
@@ -224,7 +224,7 @@
         overflow: hidden;
         width: 100%;
         background-image:
-            linear-gradient(rgba(97, 44, 18, 0.8), rgba(102, 60, 60, 0.4)),
+            linear-gradient(rgba(255, 185, 216, 0.6), rgba(251, 179, 255, 0.4)),
             var(--hero-bg);
         background-size: cover;
         background-position: 50%;

@@ -61,21 +61,23 @@
         <p class="gallery-subtitle"></p>
         <div class="menu-gallery">
             {#each galleryItems as item, idx (item.category.id)}
-                <a href="/articles?category={item.category.id}" aria-label={item.category.name}>
-                    {#if item.articles.length === 0}
-                        <div class="slide-placeholder"></div>
-                    {:else}
-                        {#each item.articles as article, i (article.id)}
-                            <img
-                                src="/images/cakes/{article.slug}.webp"
-                                alt={article.title}
-                                class="slide"
-                                class:active={activeIndices[idx] === i}
-                                loading={i === 0 ? 'eager' : 'lazy'}
-                                decoding="async"
-                            />
-                        {/each}
-                    {/if}
+                <a href="/articles?category={item.category.id}" aria-label={item.category.name} class="category-card">
+                    <div class="card-image-wrap">
+                        {#if item.articles.length === 0}
+                            <div class="slide-placeholder"></div>
+                        {:else}
+                            {#each item.articles as article, i (article.id)}
+                                <img
+                                    src="/images/cakes/{article.slug}.webp"
+                                    alt={article.title}
+                                    class="slide"
+                                    class:active={activeIndices[idx] === i}
+                                    loading={i === 0 ? 'eager' : 'lazy'}
+                                    decoding="async"
+                                />
+                            {/each}
+                        {/if}
+                    </div>
                     <span class="category-label">{item.category.name}</span>
                 </a>
             {/each}
@@ -122,37 +124,42 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
 }
-.menu-gallery > a {
+.category-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--secondary);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+}
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.card-image-wrap {
     position: relative;
     overflow: hidden;
-    border-radius: 8px;
     aspect-ratio: 16 / 11;
-    transition: transform 0.3s;
+    width: 100%;
 }
-.menu-gallery > a:hover { transform: translateY(-4px); }
-.menu-gallery > a > img {
+.card-image-wrap > img {
     width: 100%;
     height: 100%;
-    border-radius: 8px;
     object-fit: cover;
 }
-.menu-gallery > a > .slide {
+.card-image-wrap > .slide {
     position: absolute;
     inset: 0;
     opacity: 0;
     transition: opacity 1s ease-in-out;
 }
-.menu-gallery > a > .slide.active { opacity: 1; }
-.menu-gallery > a > .category-label {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 1rem;
-    background: linear-gradient(transparent, rgba(0,0,0,0.6));
+.card-image-wrap > .slide.active { opacity: 1; }
+.category-label {
+    padding: 0.9rem 1rem 1rem;
     color: var(--tertiary);
     font-family: "Artistic", serif;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     text-align: center;
     pointer-events: none;
 }
@@ -213,8 +220,7 @@
         grid-template-columns: 1fr;
         padding-bottom: 20px;
     }
-    .menu-gallery > a {
-        border-radius: 14px;
+    .card-image-wrap {
         aspect-ratio: 16 / 10;
     }
     .events-content { padding: 1.8rem 1.5rem; }

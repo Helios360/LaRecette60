@@ -5,7 +5,7 @@
 
     let { data }: { data: PageData } = $props();
     let article = $derived(data.article);
-    let rations = $derived(article.slices.match(/\d+/g)?.map(Number) ?? []);
+    let rations = $derived(data.options.filter((o: any) => o.option_type === 'portion').map((o: any) => Number(o.label.replace(/\D/g, ''))).sort((a: number, b: number) => a - b));
 
     let popup: HTMLDialogElement;
 
@@ -55,7 +55,7 @@
         <div class="detail-body">
             <h2 class="section-title">{article.title}</h2>
             <h3>{article.subtitle}</h3>
-            <p class="meta"><strong>Tailles disponibles :</strong> {article.slices}</p>
+            <p class="meta"><strong>Tailles disponibles :</strong> {rations.join(', ')} parts</p>
             <p class="meta"><strong>Prix :</strong> {article.price} € / part</p>
 
             {#if data.options.length}
@@ -105,7 +105,7 @@
             >
                 <input type="hidden" name="articleId" value={article.id} />
                 <input type="hidden" name="slices" value={nb} />
-                <button type="submit">{nb}</button>
+                <button type="submit">{nb} parts</button>
             </form>
         {/each}
         <button onclick={() => popup.close()}>Retour</button>

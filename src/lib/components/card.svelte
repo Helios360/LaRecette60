@@ -6,7 +6,7 @@
 <div class="card">
     <dialog bind:this={popup}>
         <h3>Combien de parts ?</h3>
-        {#each data.ration as nb}
+        {#each data.options as opt}
         <form 
             method="POST" 
             action="?/addToCart" 
@@ -19,8 +19,8 @@
                 };
             }}>
             <input type="hidden" name="articleId" value={data.itemId}/>
-            <input type="hidden" name="slices" value={nb}/>
-            <button type="submit">{nb}</button>
+            <input type="hidden" name="slices" value={Number(opt.label.replace(/\D/g, ''))}/>
+            <button type="submit">{opt.label}</button>
         </form>
         {/each}
         <button onclick={()=>popup.close()}>Retour</button>
@@ -29,7 +29,7 @@
     <span class="infos">
         <h3>{data.title}</h3>
         <h4>{data.subtitle}</h4>
-        <p>Taille : {data.ration}</p>
+        <p>Tailles : {data.options.map((o: any) => o.label).join(', ')}</p>
         <span class="buttons-holder">
             <a class="cta seemore" href="/articles/{data.seemore}">VOIR PLUS</a>
             <button onclick={()=>popup.showModal()}>AJOUTER</button>

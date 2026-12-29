@@ -101,7 +101,7 @@
                 img={article.cover_image_key ? `/uploads/${article.cover_image_key}` : `/images/cakes/${article.slug}.webp`}
                 title={article.title}
                 subtitle={article.subtitle}
-                ration={article.slices.match(/\d+/g)?.map(Number) || []}
+                options={data.portionOptions}
                 seemore={article.slug}
             />
             {/each}

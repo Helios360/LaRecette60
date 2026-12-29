@@ -15,13 +15,11 @@ import {
 import { deleteArticleImage, saveArticleImage, validateArticleImage } from "$lib/server/uploads";
 
 const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$/;
-const SLICES_RE = /^\d+(?:,\d+)*$/;
 
 function parseArticleForm(form: FormData, isCreate: boolean) {
     const slug = String(form.get("slug") ?? "").trim();
     const title = String(form.get("title") ?? "").trim();
     const subtitle = String(form.get("subtitle") ?? "").trim();
-    const slices = String(form.get("slices") ?? "").trim().replace(/\s+/g, "");
     const priceRaw = String(form.get("price") ?? "").trim().replace(",", ".");
     const categoryRaw = String(form.get("category_id") ?? "").trim();
     const details = String(form.get("details_html") ?? "").trim();
@@ -31,7 +29,6 @@ function parseArticleForm(form: FormData, isCreate: boolean) {
     if (title.length > 150) return { error: "Titre trop long (max 150)" };
     if (!subtitle) return { error: "Sous-titre requis" };
     if (subtitle.length > 300) return { error: "Sous-titre trop long (max 300)" };
-    if (!slices || !SLICES_RE.test(slices)) return { error: "Parts invalides (ex: 8,10,12)" };
     const price = Number(priceRaw);
     if (!Number.isFinite(price) || price < 0) return { error: "Prix invalide" };
 
@@ -43,7 +40,6 @@ function parseArticleForm(form: FormData, isCreate: boolean) {
             slug,
             title,
             subtitle,
-            slices,
             price,
             category_id,
             details_html: details || null

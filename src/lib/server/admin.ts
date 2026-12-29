@@ -137,20 +137,18 @@ export async function createArticle(fields: {
     title: string;
     subtitle: string;
     cover_image_key: string | null;
-    slices: string;
     price: number;
     details_html: string | null;
 }) {
     const [result]: any = await db.query(
-        `INSERT INTO articles (category_id, slug, title, subtitle, cover_image_key, slices, price, details_html)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO articles (category_id, slug, title, subtitle, cover_image_key, price, details_html)
+         VALUES (?, ?, ?, ?, ?, ?, ?)`,
         [
             fields.category_id,
             fields.slug,
             fields.title,
             fields.subtitle,
             fields.cover_image_key,
-            fields.slices,
             fields.price,
             fields.details_html
         ]
@@ -166,7 +164,6 @@ export async function updateArticle(
         title?: string;
         subtitle?: string;
         cover_image_key?: string | null;
-        slices?: string;
         price?: number;
         details_html?: string | null;
     }

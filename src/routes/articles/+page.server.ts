@@ -18,7 +18,11 @@ export const load: PageServerLoad = async ({cookies, locals}) => {
         name: stripAccents(r.name ?? ""),
     }));
     const cart = await resolveCart(cookies, user);
-    return { articles, categories, cart };
+    const [optionRows] = await db.query(
+        `SELECT * FROM article_options WHERE article_id IS NULL ORDER BY sort_order, id`
+    );
+    const portionOptions = (optionRows as any[]).filter((o: any) => o.option_type === 'portion');
+    return { articles, categories, cart, portionOptions };
 };
 
 export const actions: Actions = {

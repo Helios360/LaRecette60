@@ -71,10 +71,6 @@
                     <input type="text" name="subtitle" required maxlength="300" />
                 </label>
                 <label>
-                    Parts (séparées par virgules)*
-                    <input type="text" name="slices" required placeholder="8,10,12" />
-                </label>
-                <label>
                     Prix par part (€)*
                     <input type="number" step="0.01" min="0" name="price" required />
                 </label>
@@ -104,7 +100,7 @@
                         <span class="info">
                             <strong>{article.title}</strong>
                             <em>{article.subtitle}</em>
-                            <span class="meta">{article.category_name ?? '—'} · {fmtPrice(article.price)} / part · {article.slices} parts</span>
+                            <span class="meta">{article.category_name ?? '—'} · {fmtPrice(article.price)} / part</span>
                         </span>
                         <span class="slug"><code>{article.slug}</code></span>
                     </button>
@@ -136,10 +132,6 @@
                                 <label class="wide">
                                     Sous-titre*
                                     <input type="text" name="subtitle" value={article.subtitle} required maxlength="300" />
-                                </label>
-                                <label>
-                                    Parts*
-                                    <input type="text" name="slices" value={article.slices} required />
                                 </label>
                                 <label>
                                     Prix par part (€)*

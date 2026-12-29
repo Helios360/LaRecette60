@@ -64,7 +64,6 @@ CREATE TABLE articles (
     title VARCHAR(150) NOT NULL,
     subtitle VARCHAR(300) NOT NULL,
     cover_image_key VARCHAR(255) NULL,
-    slices VARCHAR(100) NOT NULL,
     price DECIMAL(10,2) NOT NULL,
     details_html TEXT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -94,7 +93,7 @@ CREATE TABLE cart_items (
 );
 CREATE TABLE article_options (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    article_id INT NOT NULL,
+    article_id INT NULL,
     option_type VARCHAR(50) NOT NULL,
     label VARCHAR(200) NOT NULL,
     price_modifier DECIMAL(10,2) NOT NULL DEFAULT 0,
