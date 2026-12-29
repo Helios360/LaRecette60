@@ -155,6 +155,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="hero" class:has-img={!!img} style="--hero-bg: url('{background}')" onmousemove={handleMouseMove}>
     <!-- Cloud layer -->
     {#each clouds as cloud (cloud.id)}

@@ -5,7 +5,7 @@ import { stripAccents } from "$lib/utils";
 export const load: PageServerLoad = async () => {
     const [categoriesRows] = await db.query(`SELECT id, name FROM categories;`);
     const [articlesRows] = await db.query(
-        `SELECT id, category_id, slug, title FROM articles;`
+        `SELECT id, category_id, slug, title FROM articles ORDER BY id;`
     );
     const articles = (articlesRows as any[]).map((r: any) => ({
         ...r,

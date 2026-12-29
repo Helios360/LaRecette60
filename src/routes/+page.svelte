@@ -18,12 +18,12 @@
         return a;
     }
 
-    const cats = (data.categories as Category[]) ?? [];
-    const arts = (data.articles as Article[]) ?? [];
-    const baseGallery: GalleryItem[] = cats.map((cat) => ({
+    let cats = $derived((data.categories as Category[]) ?? []);
+    let arts = $derived((data.articles as Article[]) ?? []);
+    let baseGallery = $derived(cats.map((cat) => ({
         category: cat,
         articles: arts.filter((a) => a.category_id === cat.id),
-    }));
+    })));
 
     // Initial render (SSR + first client paint) keeps DB order so hydration matches; shuffle happens in onMount.
     let galleryItems = $state<GalleryItem[]>(baseGallery);
