@@ -250,6 +250,13 @@ export async function createOptionType(fields: { name: string; label: string; so
     );
 }
 
+export async function updateOptionType(id: number, fields: { name?: string; label?: string; sort_order?: number }) {
+    await db.query(
+        `UPDATE option_types SET name = COALESCE(?, name), label = COALESCE(?, label), sort_order = COALESCE(?, sort_order) WHERE id = ?`,
+        [fields.name ?? null, fields.label ?? null, fields.sort_order ?? null, id]
+    );
+}
+
 export async function deleteOptionType(id: number) {
     await db.query(`DELETE FROM option_types WHERE id = ?`, [id]);
 }

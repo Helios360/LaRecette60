@@ -11,7 +11,6 @@
 <Hero 
     title="La Recette Patisserie"
     subtitle="INTERFACE ADMIN"
-    background="/images/Boutique.webp"
     />
 <div class="admin-shell">
     <aside class="admin-nav">
@@ -22,6 +21,7 @@
             <a href="/admin/calendar" class:active={isActive('/admin/calendar')}>Calendrier</a>
             <a href="/admin/articles" class:active={isActive('/admin/articles')}>Articles</a>
             <a href="/admin/categories" class:active={isActive('/admin/categories')}>Catégories</a>
+            <a href="/admin/proprietes" class:active={isActive('/admin/proprietes')}>Propriétés</a>
         </nav>
     </aside>
     <section class="admin-content">
