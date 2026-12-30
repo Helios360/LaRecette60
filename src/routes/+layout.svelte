@@ -1,6 +1,7 @@
 <script lang="ts">
     import '../styles/app.css';
     import { page } from '$app/state';
+    import CloudCurtain from '$lib/components/cloud-curtain.svelte';
     let { children, data } = $props();
     let menuOpen = $state(false);
     $effect(() => { void page.url.pathname; menuOpen = false; });
@@ -138,8 +139,13 @@
         {#if data?.isAdmin}
             <a href="/admin" class:active={isActive('/admin')} aria-current={isActive('/admin') ? 'page' : undefined}>Admin</a>
         {/if}
+        <a href="/account" class:active={isActive('/account')} aria-current={isActive('/account') ? 'page' : undefined} aria-label="Mon compte">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+        </a>
         <a href="/cart" class="cta outline" class:active={isActive('/cart')} aria-current={isActive('/cart') ? 'page' : undefined}>Panier</a>
-        <a href="/account" class="cta" class:active={isActive('/account')} aria-current={isActive('/account') ? 'page' : undefined}>Compte</a>
     </nav>
     <button
         type="button"
@@ -157,16 +163,18 @@
         <a href="/articles" class:active={isActive('/articles')} aria-current={isActive('/articles') ? 'page' : undefined}>Nos gâteaux</a>
         <a href="/account" class:active={isActive('/account')} aria-current={isActive('/account') ? 'page' : undefined}>Mon compte</a>
         <a href="/about" class:active={isActive('/about')} aria-current={isActive('/about') ? 'page' : undefined}>À propos</a>
-        <a href="/cart" class:active={isActive('/cart')} aria-current={isActive('/cart') ? 'page' : undefined}>Panier</a>
         {#if data?.isAdmin}
             <a href="/admin" class:active={isActive('/admin')} aria-current={isActive('/admin') ? 'page' : undefined}>Admin</a>
         {/if}
+        <a href="/cart" class:active={isActive('/cart')} aria-current={isActive('/cart') ? 'page' : undefined}>Panier</a>
     </nav>
 </header>
 
 <main>
 {@render children()}
 </main>
+
+<CloudCurtain />
 
 <footer>
     <img src="/images/larecette.webp" width="120" height="120" alt="La Recette" loading="lazy" decoding="async">
@@ -200,13 +208,30 @@
 <style>
 .desktop-nav > a:not(.cta) {
     font-family: "Visibility", serif;
-    font-weight: 500;
+    font-weight: 600;
     transition: color 0.2s ease;
 }
 .desktop-nav > a:not(.cta).active {
     color: var(--tertiary);
     text-decoration: underline;
     text-underline-offset: 6px;
+}
+.desktop-nav > .cta.outline {
+    color: var(--secondary);
+    border-color: var(--secondary);
+    font-size: 1.3rem;
+}
+.desktop-nav > .cta.outline:hover {
+    background-color: var(--secondary);
+    color: var(--tertiary);
+}
+.desktop-nav > a[aria-label="Mon compte"] {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+}
+.desktop-nav > a[aria-label="Mon compte"].active svg {
+    stroke: var(--tertiary);
 }
 .burger-toggle {
     display: none;

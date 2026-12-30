@@ -94,7 +94,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 20px 40px;
+    padding: 1em 2em;
     width: 100%;
     position: fixed;
     font-family: "Artistic", serif;
@@ -268,7 +268,8 @@ dialog[open] {
 /* CTA link styled as a button (solid + outline variant) */
 .cta {
     font-family: "Visibility", serif;
-    font-size: 1.2rem;
+    font-weight: 600;
+    font-size: 1.3rem;
     display: inline-block;
     text-align: center;
     border: 2px solid var(--cta);

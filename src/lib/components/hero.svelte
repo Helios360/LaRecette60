@@ -1,6 +1,5 @@
 <script lang="ts">
     import { onMount } from 'svelte';
-    import { stripAccents } from '$lib/utils';
 
     let {
         title,
@@ -8,7 +7,6 @@
         cta = '',
         link = '',
         img = '',
-        background = "/images/cloud-background.webp",
         articles = []
     }: {
         title: string;
@@ -16,7 +14,6 @@
         cta?: string;
         link?: string;
         img?: string;
-        background?: string;
         articles?: { id: number; slug: string; title: string; category_id: number }[];
     } = $props();
 
@@ -53,13 +50,13 @@
 
     // All clouds get a random article from the DB
     const cloudConfigs = [
-        { id: 'cloud-3', src: '/images/clouds/3.png', width: 400, height: 240, top: 12, zIndex: 1, direction: 'right', speed: 22, floatSpeed: 4, breatheSpeed: 7 },
-        { id: 'cloud-2', src: '/images/clouds/2.png', width: 500, height: 410, top: 8, zIndex: 2, direction: 'left', speed: 28, floatSpeed: 5.5, breatheSpeed: 9 },
-        { id: 'cloud-1', src: '/images/clouds/1.png', width: 520, height: 420, top: 15, zIndex: 3, direction: 'right', speed: 40, floatSpeed: 6.5, breatheSpeed: 11 },
-        { id: 'cloud-4', src: '/images/clouds/4.webp', width: 280, height: 160, top: 10, zIndex: 0, direction: 'left', speed: 16, floatSpeed: 3.5, breatheSpeed: 6 },
         { id: 'cloud-5', src: '/images/clouds/5.webp', width: 220, height: 125, top: 6, zIndex: 0, direction: 'right', speed: 14, floatSpeed: 4.2, breatheSpeed: 8 },
-        { id: 'cloud-6', src: '/images/clouds/6.webp', width: 320, height: 180, top: 10, zIndex: 1, direction: 'left', speed: 20, floatSpeed: 3.8, breatheSpeed: 10 },
-        { id: 'cloud-7', src: '/images/clouds/7.webp', width: 250, height: 140, top: 18, zIndex: 2, direction: 'right', speed: 18, floatSpeed: 5, breatheSpeed: 7.5 }
+        { id: 'cloud-4', src: '/images/clouds/4.webp', width: 280, height: 160, top: 9, zIndex: 0, direction: 'left', speed: 16, floatSpeed: 3.5, breatheSpeed: 6 },
+        { id: 'cloud-3', src: '/images/clouds/3.png', width: 400, height: 240, top: 15, zIndex: 1, direction: 'right', speed: 22, floatSpeed: 4, breatheSpeed: 7 },
+        { id: 'cloud-6', src: '/images/clouds/6.webp', width: 320, height: 180, top: 21, zIndex: 1, direction: 'left', speed: 20, floatSpeed: 3.8, breatheSpeed: 10 },
+        { id: 'cloud-7', src: '/images/clouds/7.webp', width: 250, height: 140, top: 27, zIndex: 2, direction: 'right', speed: 18, floatSpeed: 5, breatheSpeed: 7.5 },
+        { id: 'cloud-2', src: '/images/clouds/2.png', width: 500, height: 410, top: 33, zIndex: 2, direction: 'left', speed: 28, floatSpeed: 5.5, breatheSpeed: 9 },
+        { id: 'cloud-1', src: '/images/clouds/1.png', width: 520, height: 420, top: 39, zIndex: 3, direction: 'right', speed: 40, floatSpeed: 6.5, breatheSpeed: 11 }
     ];
 
     const cakeSlotSizes = [
@@ -81,7 +78,7 @@
             const size = cakeSlotSizes[i] ?? cakeSlotSizes[0];
             return {
                 ...base,
-                title: stripAccents(article.title),
+                title: article.title,
                 excerpt: article.slug,
                 cake: { src: `/images/cakes/${article.slug}.webp`, width: size.width, bottom: size.bottom }
             };
@@ -149,7 +146,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="hero" class:has-img={!!img} style="--hero-bg: url('{background}')" onmousemove={handleMouseMove}>
+<div class="hero" class:has-img={!!img} onmousemove={handleMouseMove}>
     <!-- Cloud layer -->
     {#each clouds as cloud (cloud.id)}
         <div
@@ -206,19 +203,23 @@
             <img src="{img}" alt="Hero" width="200px" height="200px">
         </span>
     {/if}
+
+    <div class="scroll-hint">
+        <span></span>
+    </div>
 </div>
 
 <style>
     h1 { color: var(--tertiary); }
     .hero {
         position: relative;
-        height: 75vh;
+        height: 90vh;
         min-height: 75svh;
         overflow: hidden;
         width: 100%;
         background-image:
-            linear-gradient(rgba(245, 185, 163, 0.655), rgba(245, 183, 161, 0.4)),
-            var(--hero-bg);
+            linear-gradient(rgba(245, 185, 163, 0.655), rgba(224, 160, 202, 0.314)),
+            url('/images/cloud-background.webp');
         background-size: cover;
         background-position: 50%;
         background-repeat: no-repeat;
@@ -246,9 +247,9 @@
         flex-direction: column;
         align-items: center;
         gap: 0.3rem;
-        color: var(--tertiary);
+        color: var(--secondary);
         font-size: 0.85rem;
-        opacity: 0.7;
+        opacity: 0.8;
         animation: scrollFade 3s ease-in-out infinite;
         pointer-events: none;
     }
@@ -256,8 +257,8 @@
         display: block;
         width: 1.5rem;
         height: 1.5rem;
-        border-right: 2px solid var(--tertiary);
-        border-bottom: 2px solid var(--tertiary);
+        border-right: 2px solid var(--secondary);
+        border-bottom: 2px solid var(--secondary);
         transform: rotate(45deg);
         animation: scrollBounce 2s ease-in-out infinite;
     }
@@ -310,7 +311,8 @@
         border-color: var(--cta);
         background-color: var(--cta);
         color: var(--cta-text);
-        font-size: 1.5rem;
+        font-size: 1.3rem;
+        font-weight: 600;
         padding: 20px;
         margin: 20px 0;
         width: auto;
@@ -400,6 +402,7 @@
     }
 
     @media (max-width: 800px), (hover: none), (pointer: coarse) {
+        .hero { height: 100svh; min-height: 100svh; }
         .hero-text {
             left: 50%;
             transform: translate(-50%, -50%);
