@@ -38,7 +38,6 @@
 <Hero
     title="Commande"
     subtitle="Feuilletez, Trouvez, commandez."
-    background="/images/boutique-irl.webp"
     />
     
 <div class="page-content">

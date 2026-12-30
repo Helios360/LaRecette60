@@ -18,7 +18,6 @@
     subtitle="Des créations sur mesure pour vos plus beaux jours"
     cta="Demander un devis"
     link="about"
-    background="/images/macaron-tower.webp"
 />
 
 <div class="page-content events-page">

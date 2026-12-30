@@ -14,10 +14,9 @@
 </svelte:head>
 
 <Hero
-    title="À propos de La Recette"
+    title="A propos de La Recette"
     subtitle="Une pâtisserie artisanale au cœur de l'Oise"
-    background="/images/Boutique.webp"
-/>
+    />
 
 <div class="page-content about-page">
     <section class="card split-content">

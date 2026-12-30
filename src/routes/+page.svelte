@@ -52,7 +52,6 @@
     subtitle="Bienvenue dans un monde de douceur et de gourmandises"
     cta="Voir nos gâteaux"
     link="articles"
-    background="/images/cloud-background.webp"
     articles={data.articles as { id: number; slug: string; title: string; category_id: number }[]}
     />
 <div class="page-content home">

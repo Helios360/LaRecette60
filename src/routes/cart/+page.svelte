@@ -83,8 +83,7 @@
 <Hero
     title="Mon panier"
     subtitle="Vérifiez votre commande avant de la valider."
-    background="/images/boutique-irl.webp"
-/>
+    />
 
 <div class="page-content">
     {#if form?.error}<p class="alert error">{form.error}</p>{/if}

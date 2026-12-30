@@ -110,8 +110,7 @@
 <Hero
     title={article.title}
     subtitle={article.subtitle}
-    background="/images/boutique-irl.webp"
-/>
+    />
 
 <div class="page-content">
     <article class="detail">

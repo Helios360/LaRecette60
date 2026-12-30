@@ -219,8 +219,7 @@
 <Hero
     title="Mon Compte"
     subtitle={data.user ? `Bonjour ${data.user.name ?? ''}` : 'Connectez-vous ou créez un compte'}
-    background="/images/boutique-irl.webp"
-/>
+    />
 
 <div class="page-content">
     {#if err}<p class="alert error">{err}</p>{/if}
